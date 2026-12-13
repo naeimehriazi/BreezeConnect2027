@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103653">
+<title>Partner portal tour | Breeze Connect</title>
+<meta name="description" content="Take an interactive tour of the Breeze Connect partner portal: customers, commissions and nbn site checks in one place.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="partner-portal">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4m0 3v.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-m-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-m-sim" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7V3Z"/><rect x="9.5" y="11" width="6" height="6" rx="1"/></symbol>
+<symbol id="i-m-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></symbol>
+<symbol id="i-m-pbx" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></symbol>
+<symbol id="i-m-trunk" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+<symbol id="i-m-switch" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 12h.01M11 12h.01M15 12h2M12 9V5M8 5h8"/></symbol>
+<symbol id="i-m-teams" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M6.5 9.5h5M9 9.5V15"/><path d="M15 9h4a2 2 0 0 1 2 2v4a3 3 0 0 1-3 3h-3"/></symbol>
+<symbol id="i-m-room" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M9 20h6M12 15v5"/><circle cx="12" cy="9.5" r="2"/></symbol>
+<symbol id="i-m-number" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+<symbol id="i-m-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="i-m-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="i-m-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></symbol>
+<symbol id="i-m-3cx" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></symbol>
+<symbol id="i-m-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20Z"/><path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17"/></symbol>
+<symbol id="i-m-hand" viewBox="0 0 24 24"><path d="m3 12 4-4 4 2 3-3 4 4-6 6-3-1-2 2-4-4Z"/><path d="M14 7l3-1 4 4"/></symbol>
+<symbol id="i-m-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="i-m-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l4-4-4-4M14 12H4"/></symbol>
+<symbol id="i-m-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-6-4-5-1s5 1 5 1Zm0 0c1.5-4 6-4 5-1s-5 1-5 1Z"/></symbol>
+<symbol id="i-m-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M14 7v10" stroke-dasharray="2 2"/></symbol>
+<symbol id="i-m-status" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+<symbol id="i-m-remote" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M9 10h6m-2-2 2 2-2 2"/></symbol>
+<symbol id="i-m-port" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+<symbol id="i-m-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+<symbol id="i-m-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-m-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="f-router" viewBox="0 0 64 64"><rect x="10" y="34" width="44" height="14" rx="4"/><path d="M18 34 14 14M46 34l4-20"/><path d="M18 41h.01M24 41h.01M30 41h.01"/><path d="M40 41h8"/><path d="M26 22a8 8 0 0 1 12 0M22 18a14 14 0 0 1 20 0"/></symbol>
+<symbol id="f-handset" viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="26" rx="4"/><path d="M14 22c0-6 4-10 8-10h20c4 0 8 4 8 10"/><path d="M22 30h20v10H22z"/><path d="M26 34h.01M32 34h.01M38 34h.01M26 37h.01M32 37h.01M38 37h.01"/></symbol>
+<symbol id="f-headset" viewBox="0 0 64 64"><path d="M14 36v-6a18 18 0 0 1 36 0v6"/><rect x="10" y="34" width="9" height="14" rx="3"/><rect x="45" y="34" width="9" height="14" rx="3"/><path d="M50 48c0 5-4 8-10 8h-4"/><rect x="30" y="53" width="7" height="5" rx="2"/></symbol>
+<symbol id="f-sms" viewBox="0 0 64 64"><rect x="18" y="6" width="26" height="50" rx="5"/><path d="M27 51h8"/><rect x="28" y="16" width="28" height="18" rx="3"/><path d="M33 34l-3 6 8-6"/><path d="M33 22h18M33 27h12"/></symbol>
+<symbol id="f-cal" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="4"/><path d="M10 24h44M20 8v10M44 8v10"/><path d="M18 32h28M18 40h28M18 48h16" stroke-dasharray="3 4"/></symbol>
+<symbol id="f-chart" viewBox="0 0 64 64"><path d="M10 54h46M12 54V12"/><path d="M18 44l10-10 8 6 16-18"/><path d="M44 22h8v8"/><path d="M20 50v-4M26 50v-8M32 50v-6M38 50v-10M44 50v-14M50 50v-18" stroke-dasharray="1 2"/></symbol>
+<symbol id="f-shield" viewBox="0 0 64 64"><path d="M32 8 12 16v14c0 12 9 21 20 26 11-5 20-14 20-26V16L32 8Z"/><path d="m23 32 6 6 12-13"/></symbol>
+<symbol id="f-people" viewBox="0 0 64 64"><circle cx="24" cy="22" r="8"/><path d="M10 52c0-9 6-15 14-15s14 6 14 15"/><circle cx="44" cy="20" r="6"/><path d="M42 33c7 0 12 5 12 13"/></symbol>
+<symbol id="f-doc" viewBox="0 0 64 64"><path d="M38 8H18a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V20L38 8Z"/><path d="M38 8v12h12"/><circle cx="32" cy="32" r="5"/><path d="M24 46c1-5 4-7 8-7s7 2 8 7"/><circle cx="18" cy="50" r="7"/><path d="m15 50 2.5 2.5L22 48"/></symbol>
+<symbol id="f-open" viewBox="0 0 64 64"><circle cx="32" cy="12" r="3"/><path d="M30 14 14 28M34 14l16 14"/><rect x="10" y="28" width="44" height="20" rx="3" transform="rotate(-6 32 38)"/><path d="M20 42v-6h3a3 3 0 0 1 0 6h-3Zm10-6h6M30 39h5M30 42h6M40 42v-6l6 6v-6" transform="rotate(-6 32 38)"/></symbol>
+<symbol id="f-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c6 6 9 14 9 22s-3 16-9 22c-6-6-9-14-9-22s3-16 9-22Z"/></symbol>
+<symbol id="f-cloud" viewBox="0 0 64 64"><path d="M18 46a10 10 0 0 1-1-20 15 15 0 0 1 29-3 11 11 0 0 1 1 23H18Z"/><path d="M26 38h12M32 32v12" /></symbol>
+<symbol id="f-number" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="5"/><path d="M16 26h8M16 32h12M16 38h6"/><path d="M36 26h12v12H36z"/><path d="M40 30h4v4h-4z"/></symbol>
+<symbol id="f-gear" viewBox="0 0 64 64"><circle cx="32" cy="32" r="8"/><path d="M32 10v8M32 46v8M10 32h8M46 32h8M16.5 16.5l5.7 5.7M41.8 41.8l5.7 5.7M16.5 47.5l5.7-5.7M41.8 22.2l5.7-5.7"/><circle cx="32" cy="32" r="16"/></symbol>
+<symbol id="f-truck" viewBox="0 0 64 64"><path d="M6 18h32v24H6zM38 26h10l8 8v8H38"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></symbol>
+<symbol id="f-portal" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="36" rx="3"/><path d="M6 18h52M11 14h.01M15 14h.01M19 14h.01"/><path d="M24 54h16M32 46v8"/><path d="M12 24h14v16H12zM30 24h22M30 30h16M30 36h20"/></symbol>
+<symbol id="f-fibre" viewBox="0 0 64 64"><path d="M6 40c10 0 10-16 20-16s10 16 20 16 6-4 12-4"/><path d="M6 30c10 0 10-16 20-16s10 16 20 16 6-4 12-4" stroke-dasharray="2 4"/><circle cx="26" cy="24" r="2"/><circle cx="46" cy="40" r="2"/></symbol>
+<symbol id="f-sim" viewBox="0 0 64 64"><path d="M18 6h20l10 10v42H18V6Z"/><rect x="24" y="28" width="18" height="18" rx="2"/><path d="M24 37h18M33 28v18"/></symbol>
+<symbol id="f-meeting" viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="26" rx="2"/><circle cx="32" cy="19" r="4"/><path d="M26 30c1-4 3-6 6-6s5 2 6 6"/><path d="M8 50h48M14 50l4-10h28l4 10"/></symbol>
+<symbol id="f-wrench" viewBox="0 0 64 64"><path d="M40 8a12 12 0 0 0-11 16L10 43a5 5 0 0 0 7 7l19-19A12 12 0 0 0 52 20l-7 5-6-2-2-6 5-7a12 12 0 0 0-2-2Z"/></symbol>
+<symbol id="f-handshake" viewBox="0 0 64 64"><path d="M6 30 16 20l10 4 8-6 10 4 14 10"/><path d="M6 30l14 14 6-2 4 4 4-2 4 4 4-2 4 4 12-12"/><path d="M26 24l8 8"/></symbol>
+<symbol id="f-flag" viewBox="0 0 64 64"><path d="M14 58V8"/><path d="M14 10h32l-6 10 6 10H14"/></symbol>
+<symbol id="f-switch" viewBox="0 0 64 64"><rect x="6" y="24" width="52" height="16" rx="3"/><path d="M12 32h.01M18 32h.01M24 32h.01M30 32h.01M38 32h14"/><path d="M20 24V14h24v10M32 14V6"/></symbol>
+<symbol id="f-pin" viewBox="0 0 64 64"><path d="M32 56S16 42 16 28a16 16 0 0 1 32 0c0 14-16 28-16 28Z"/><circle cx="32" cy="28" r="6"/></symbol>
+<symbol id="f-link" viewBox="0 0 64 64"><path d="M27 37a8 8 0 0 0 11 0l8-8a8 8 0 0 0-11-11l-3 3"/><path d="M37 27a8 8 0 0 0-11 0l-8 8a8 8 0 0 0 11 11l3-3"/></symbol>
+<symbol id="f-calendar-check" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="4"/><path d="M10 24h44M20 8v10M44 8v10"/><path d="m24 40 6 6 12-12"/></symbol>
+<symbol id="f-power" viewBox="0 0 64 64"><path d="M24 8v12M40 8v12"/><path d="M16 20h32v10a16 16 0 0 1-32 0V20Z"/><path d="M32 46v12"/></symbol>
+<symbol id="f-mail" viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><path d="m8 18 24 18 24-18"/></symbol>
+</svg>
+<div class="utility-bar"><div class="container utility-inner">
+<a href="tel:1300127339" class="utility-phone"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>1300 127 339</a>
+<nav aria-label="Account and service links"><a href="https://status.breezeconnect.com.au/">Service status</a><a href="https://paymybill.breezeconnect.com.au/">Pay my bill</a><a href="https://portal.breezeconnect.com.au/" class="utility-login">Partner login</a></nav>
+</div></div>
+<header class="site-header" id="top"><div class="container header-inner">
+<a href="index.html" class="brand" aria-label="Breeze Connect home"><img src="assets/breeze-connect-logo.png" width="191" height="34" alt="Breeze Connect"><small class="brand-tag">powered by Leader</small></a>
+<nav class="main-nav" aria-label="Main"><ul class="nav-list">
+<li class="nav-item has-menu"><button class="nav-trigger" aria-expanded="false" aria-controls="menu-services">Services<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="mega" id="menu-services" hidden><div class="mega-inner"><div class="mm-cols mm-cols-3"><div class="mm-col"><a class="mm-item" href="business-nbn.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-wifi"/></svg><span><b>Business nbn® and fibre</b><small>nbn®, OptiComm and Enterprise Ethernet</small></span></a><a class="mm-item" href="mobile-data.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-sim"/></svg><span><b>4G and 5G mobile data</b><small>Data SIMs for backup and IoT</small></span></a><a class="mm-item" href="3cx-hosted.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-cloud"/></svg><span><b>BreezeCX hosted 3CX</b><small>Hosted 3CX by user pack</small></span></a><a class="mm-item" href="hosted-pbx.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-pbx"/></svg><span><b>Hosted PBX</b><small>Cloud phone system per seat</small></span></a></div><div class="mm-col"><a class="mm-item" href="sip-trunks.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-trunk"/></svg><span><b>SIP trunks</b><small>PAYG, Unlimited, PLUS and NFR</small></span></a><a class="mm-item" href="wholesale-voip.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-switch"/></svg><span><b>Wholesale VoIP</b><small>Managed or bring your own softswitch</small></span></a><a class="mm-item" href="teams-calling.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-teams"/></svg><span><b>Microsoft Teams Calling</b><small>Operator Connect and Direct Routing</small></span></a><a class="mm-item" href="teams-rooms.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-room"/></svg><span><b>Microsoft Teams Rooms</b><small>Meeting rooms, small to large</small></span></a></div><div class="mm-col"><a class="mm-item" href="inbound-numbers.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-number"/></svg><span><b>Numbers and number hosting</b><small>1300, 1800, fixed and mobile</small></span></a><a class="mm-item" href="sms-broadcasting.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-sms"/></svg><span><b>SMS broadcasting</b><small>Reminders, alerts and campaigns</small></span></a><a class="mm-item" href="pro-services.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-gear"/></svg><span><b>Pre-configuration and pro services</b><small>Staging, deployment and training</small></span></a><a class="mm-item" href="3cx-phone-system.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-3cx"/></svg><span><b>3CX phone system</b><small>Licensing and system design</small></span></a></div></div><a class="mm-panel mm-panel--navy" href="connected-clinic.html"><span class="mm-eyebrow">Use case</span><span class="mm-title">How a connected clinic works</span><span class="mm-art"><span class="mini-phone"><span class="mini-bubble">Reminder: appointment tomorrow at 10:00 am</span></span><span class="mini-call"><b>Bookings line</b><small>Microsoft Teams</small></span></span><span class="mm-cta">See the clinic <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></div></li>
+<li class="nav-item"><a class="nav-link" href="connected-clinic.html">Use cases</a></li>
+<li class="nav-item has-menu"><button class="nav-trigger" aria-expanded="false" aria-controls="menu-partners">Partners<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="mega" id="menu-partners" hidden><div class="mega-inner"><div class="mm-cols mm-cols-2"><div class="mm-col"><a class="mm-item" href="partners.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-hand"/></svg><span><b>Why partner with Breeze</b><small>Channel only, powered by Leader</small></span></a><a class="mm-item" href="become-a-partner.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-gift"/></svg><span><b>Become a partner</b><small>Start your partner enquiry</small></span></a><a class="mm-item" href="partners.html#nfr"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-teams"/></svg><span><b>NFR plans</b><small>Use Breeze in your own office</small></span></a></div><div class="mm-col"><a class="mm-item" href="partners.html#start"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-book"/></svg><span><b>Getting started and training</b><small>Three steps to your first customer</small></span></a><a class="mm-item" href="connected-clinic.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-heart"/></svg><span><b>Use case: connected clinic</b><small>Six services working together</small></span></a><a class="mm-item" href="partner-portal.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-login"/></svg><span><b>Partner portal</b><small>Take an interactive tour</small></span></a></div></div><a class="mm-panel mm-panel--teal" href="partner-portal.html"><span class="mm-eyebrow">Partner portal</span><span class="mm-title">Run every customer service in one place</span><span class="mm-art"><span class="mini-browser"><i></i><i></i><i></i><span></span><span></span><span></span></span></span><span class="mm-cta">Take the tour <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></div></li>
+<li class="nav-item has-menu"><button class="nav-trigger" aria-expanded="false" aria-controls="menu-support">Support<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><div class="mega" id="menu-support" hidden><div class="mega-inner"><div class="mm-cols mm-cols-2"><div class="mm-col"><a class="mm-item" href="support.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-ticket"/></svg><span><b>Support centre</b><small>Tickets, guides and contacts</small></span></a><a class="mm-item" href="support.html#migration"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-port"/></svg><span><b>Migration and number porting</b><small>Checklist and porting forms</small></span></a><a class="mm-item" href="https://status.breezeconnect.com.au/" rel=noopener><svg class="mm-icon" aria-hidden="true"><use href="#i-m-status"/></svg><span><b>Service status</b><small>Live Breeze network status</small></span></a></div><div class="mm-col"><a class="mm-item" href="https://get.teamviewer.com/breezeconnect" rel=noopener><svg class="mm-icon" aria-hidden="true"><use href="#i-m-remote"/></svg><span><b>Remote support session</b><small>Connect with our engineers</small></span></a><a class="mm-item" href="policies.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-doc"/></svg><span><b>Policies and CIS documents</b><small>Critical Information Summaries</small></span></a><a class="mm-item" href="contact.html"><svg class="mm-icon" aria-hidden="true"><use href="#i-m-mail"/></svg><span><b>Contact us</b><small>Phone, email and branches</small></span></a></div></div><a class="mm-panel mm-panel--blue" href="support.html#migration"><span class="mm-eyebrow">Moving a customer?</span><span class="mm-title">Plan the migration with our local team</span><span class="mm-art"><span class="mini-ticket"><b>Port request</b><span class="d"></span><span class="d"></span><span></span></span></span><span class="mm-cta">Open the checklist <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></div></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+</ul></nav>
+<div class="header-actions"><a class="btn btn-primary btn-sm" href="become-a-partner.html">Become a partner</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden><details><summary>Services</summary><ul><li><a href="business-nbn.html">Business nbn® and fibre</a></li><li><a href="mobile-data.html">4G and 5G mobile data</a></li><li><a href="3cx-hosted.html">BreezeCX hosted 3CX</a></li><li><a href="hosted-pbx.html">Hosted PBX</a></li><li><a href="sip-trunks.html">SIP trunks</a></li><li><a href="wholesale-voip.html">Wholesale VoIP</a></li><li><a href="teams-calling.html">Microsoft Teams Calling</a></li><li><a href="teams-rooms.html">Microsoft Teams Rooms</a></li><li><a href="inbound-numbers.html">Numbers and number hosting</a></li><li><a href="sms-broadcasting.html">SMS broadcasting</a></li><li><a href="pro-services.html">Pre-configuration and pro services</a></li><li><a href="3cx-phone-system.html">3CX phone system</a></li></ul></details><a class="mobile-link" href="connected-clinic.html">Use cases</a><details><summary>Partners</summary><ul><li><a href="partners.html">Why partner with Breeze</a></li><li><a href="become-a-partner.html">Become a partner</a></li><li><a href="partners.html#nfr">NFR plans</a></li><li><a href="partners.html#start">Getting started and training</a></li><li><a href="connected-clinic.html">Use case: connected clinic</a></li><li><a href="partner-portal.html">Partner portal</a></li></ul></details><details><summary>Support</summary><ul><li><a href="support.html">Support centre</a></li><li><a href="support.html#migration">Migration and number porting</a></li><li><a href="https://status.breezeconnect.com.au/">Service status</a></li><li><a href="https://get.teamviewer.com/breezeconnect">Remote support session</a></li><li><a href="policies.html">Policies and CIS documents</a></li><li><a href="contact.html">Contact us</a></li></ul></details><a class="mobile-link" href="about.html">About</a><a class="btn btn-primary" href="become-a-partner.html">Become a partner</a></nav>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container page-hero-inner">
+<div class="ph-copy"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="partners.html">Partners</a></li><li><a href="partner-portal.html">Partner portal</a></li></ol></nav><p class="eyebrow">Partner portal</p><h1>Every customer, commission and nbn<sup>®</sup> check in one place</h1><p class="lead">The Breeze partner portal shows you who your customers are, how their accounts are going and what you have earned. Try it here, no login needed.</p><div class="hero-actions"><a class="btn btn-primary" href="#tour">Take the tour<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
+<div class="ph-art"><div class="mock mock--blue" role="img" aria-label="Illustration: the customer list in the Breeze partner portal, with sample customers"><span class="mock-arc"></span><div class="device-browser"><div class="browser-bar"><i></i><i></i><i></i><span>portal.breezeconnect.com.au</span></div><div class="browser-screen"><div class="portal-ui"><aside><b>Breeze</b><span>Home</span><span class="on">Customers</span><span>Commissions</span><span>NBN</span></aside><div class="pt-main"><div class="pt-title">Customers</div><div class="pt-row"><span>Breeze Clinic · SIP Trunk</span><em class="ok">Active</em></div><div class="pt-row"><span>Harbour Dental · Hosted Extension</span><em class="ok">Active</em></div><div class="pt-row"><span>Northside Accounting · SIP Trunk</span><em class="ok">Active</em></div><div class="pt-row"><span>Corner Cafe · Hosted Extension</span><em class="bad">Blocked</em></div><div class="pt-foot">Showing 1-4 of 4 · sample data</div></div></div></div></div></div></div></div></section>
+
+<section class="section" id="tour"><div class="container"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Interactive tour</p><h2>Click around the portal</h2><p>Choose a screen, search the customer list and try the nbn<sup>®</sup> check. Everything shown is sample data.</p></div>
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="t-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/></symbol>
+<symbol id="t-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.2.8 3.5 2.5 3.5 5"/></symbol>
+<symbol id="t-dollar" viewBox="0 0 24 24"><path d="M12 2.5v19M16.5 7.5C15.8 5.800 14 5 12 5 9.500 5 7.500 6.200 7.500 8.400c0 4.800 9.500 2.300 9.500 7.200 0 2.200-2.200 3.400-5 3.400-2.500 0-4.300-1-5-2.800"/></symbol>
+<symbol id="t-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+<symbol id="t-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="t-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.5Z"/></symbol>
+<symbol id="t-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="t-add" viewBox="0 0 24 24"><circle cx="14" cy="8" r="3.5"/><path d="M7 19c0-3.5 3-5.5 7-5.5s7 2 7 5.5M5 7v6M2 10h6"/></symbol>
+</svg>
+<div class="tour" data-tour>
+<div class="tour-tabs" role="tablist" aria-label="Portal screens">
+<button type="button" role="tab" id="tab-home" aria-controls="screen-home" aria-selected="true" data-screen="home"><span>1</span>Home</button>
+<button type="button" role="tab" id="tab-customers" aria-controls="screen-customers" aria-selected="false" tabindex="-1" data-screen="customers"><span>2</span>Customers</button>
+<button type="button" role="tab" id="tab-commissions" aria-controls="screen-commissions" aria-selected="false" tabindex="-1" data-screen="commissions"><span>3</span>Commissions</button>
+<button type="button" role="tab" id="tab-nbn" aria-controls="screen-nbn" aria-selected="false" tabindex="-1" data-screen="nbn"><span>4</span>nbn® check</button>
+</div>
+
+<div class="pa">
+<div class="pa-top"><img src="assets/breeze-connect-logo-light.png" width="191" height="34" alt="Breeze Connect"><span class="pa-sample">Sample data</span><button type="button" class="pa-icon-btn" data-tour-dark aria-pressed="false" aria-label="Dark mode"><svg class="icon" aria-hidden="true"><use href="#t-moon"/></svg></button></div>
+<div class="pa-body">
+<div class="pa-side"><p class="pa-who"><b>Your Business</b>Dealer code 0000<small>Partner</small></p>
+<button type="button" data-go="home" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#t-home"/></svg>Home</button>
+<button type="button" data-go="customers"><svg class="icon" aria-hidden="true"><use href="#t-people"/></svg>Customers<em>5</em></button>
+<button type="button" data-go="commissions"><svg class="icon" aria-hidden="true"><use href="#t-dollar"/></svg>Commissions</button>
+<button type="button" data-go="nbn"><svg class="icon" aria-hidden="true"><use href="#t-globe"/></svg>NBN</button>
+<a href="https://status.breezeconnect.com.au/"><svg class="icon" aria-hidden="true"><use href="#t-shield"/></svg>Operational Status</a></div>
+
+<div class="pa-main">
+<div class="pa-screen" role="tabpanel" id="screen-home" aria-labelledby="tab-home">
+<p class="pa-title">Your Business - Partner Home</p>
+<div class="pa-cards">
+<div class="pa-card pa-card--grey"><p class="pa-h">0000 - Your Business <span class="pa-pill pa-pill--blue">Partner</span></p><dl><dt>Company Name</dt><dd>Your Business</dd><dt>ABN / ACN</dt><dd>Your ABN</dd><dt>Dealer Code</dt><dd>0000</dd></dl></div>
+<div class="pa-card"><p class="pa-over">Partner commissions</p><p class="pa-big"><span aria-hidden="true">$ •••.••</span><span class="pa-sr">Your commission total</span></p><p>Commission Plan: <span class="pa-chip">Your plan</span></p><button type="button" class="pa-link" data-go="commissions">History</button></div>
+<div class="pa-card"><p class="pa-over">Address details</p><p class="pa-h">1 Sample Street, Adelaide</p><dl><dt>Suburb</dt><dd>Adelaide</dd><dt>State</dt><dd>South Australia</dd><dt>Postcode</dt><dd>5000</dd></dl></div>
+</div></div>
+
+<div class="pa-screen" role="tabpanel" id="screen-customers" aria-labelledby="tab-customers" hidden>
+<p class="pa-title">Your Business - Customers</p>
+<form class="pa-filter" data-tour-filter><label>Name<input type="text" name="name" autocomplete="off" placeholder="Try “clinic”"></label>
+<label>Account Type<select name="type"><option value="">Any</option><option>SIP Trunk</option><option>Hosted Extension</option></select></label>
+<label>Status<select name="status"><option value="">Active (all)</option><option>Blocked</option></select></label>
+<button type="submit">Search</button></form>
+<div class="pa-tablewrap"><table class="pa-table"><thead><tr><th scope="col">Customer</th><th scope="col">Account type</th><th scope="col">Balance</th><th scope="col">Contact</th><th scope="col">Address</th><th scope="col">Status</th></tr></thead><tbody>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Breeze Clinic</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>2 Sample Street, Adelaide SA</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr data-type="Hosted Extension" data-status="Active"><th scope="row">Harbour Dental</th><td>Hosted Extension</td><td>$0.00</td><td>Sample contact</td><td>14 Sample Road, Sydney NSW</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Northside Accounting</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>8 Sample Avenue, Brisbane QLD</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr class="is-blocked" data-type="Hosted Extension" data-status="Blocked"><th scope="row">Corner Cafe</th><td>Hosted Extension</td><td>-$45.00</td><td>Sample contact</td><td>31 Sample Lane, Melbourne VIC</td><td><span class="pa-pill pa-pill--bad">Blocked</span></td></tr>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Westline Logistics</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>5 Sample Drive, Perth WA</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+</tbody></table><p class="pa-empty" hidden>No results found</p></div>
+<p class="pa-count" data-tour-count role="status">Showing 1-5 of 5</p>
+<button type="button" class="pa-fab" aria-label="Add a customer" data-tour-say="In the live portal, this button adds a new customer."><svg class="icon" aria-hidden="true"><use href="#t-add"/></svg></button></div>
+
+<div class="pa-screen" role="tabpanel" id="screen-commissions" aria-labelledby="tab-commissions" hidden>
+<p class="pa-title">Your Business - Commissions</p>
+<div class="pa-tablewrap"><table class="pa-table"><thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Description</th><th scope="col">Sale Amount</th><th scope="col">Commission %</th><th scope="col">Amount</th></tr></thead><tbody>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Breeze Clinic</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Harbour Dental</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Northside Accounting</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+</tbody></table></div><p class="pa-count">Showing 1-3 of 3</p>
+<button type="button" class="pa-fab" aria-label="Download commissions" data-tour-say="In the live portal, this button downloads your commissions as a CSV file."><svg class="icon" aria-hidden="true"><use href="#t-download"/></svg></button></div>
+
+<div class="pa-screen" role="tabpanel" id="screen-nbn" aria-labelledby="tab-nbn" hidden>
+<p class="pa-title">Your Business - NBN Site Qualification</p>
+<form class="pa-card pa-nbn" data-tour-nbn><p class="pa-over">NBN site qualification</p>
+<div class="pa-modes" role="group" aria-label="Search method"><button type="button" aria-pressed="true" data-mode="Search for address">By address</button><button type="button" aria-pressed="false" data-mode="Location ID">Location ID</button><button type="button" aria-pressed="false" data-mode="Address details">Advanced search</button></div>
+<label><span data-mode-label>Search for address</span><input type="text" name="q" autocomplete="off" value="1 Sample Street, Adelaide SA 5000"></label>
+<label class="pa-check"><input type="checkbox" name="terms"><span>I acknowledge the NBN provider terms and conditions <small>Sample only. Nothing is accepted or sent.</small></span></label>
+<div class="pa-actions"><button type="submit" class="pa-btn" disabled><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Qualify</button></div></form></div>
+</div></div>
+<p class="pa-toast" role="status" data-tour-toast></p>
+</div>
+
+<div class="tour-caption"><div aria-live="polite">
+<div data-caption="home"><h3>Home: your business at a glance</h3><p>See your account details, commission total and commission plan. Select <strong>History</strong> to open your commissions.</p></div>
+<div data-caption="customers" hidden><h3>Customers: find an account fast</h3><p>Search by name, account type or status. Balances are in the list, and blocked accounts are marked in red so you can follow them up.</p></div>
+<div data-caption="commissions" hidden><h3>Commissions: see each sale</h3><p>Each line shows the sale, your commission rate and the amount. Download the list as a CSV file for your own records.</p></div>
+<div data-caption="nbn" hidden><h3>nbn® check: qualify a site before you quote</h3><p>Search by address, location ID or advanced search. Tick the terms box, then select <strong>Qualify</strong>.</p></div></div>
+<div class="tour-nav"><button type="button" class="btn btn-ghost btn-sm" data-tour-prev disabled>Back</button><button type="button" class="btn btn-primary btn-sm" data-tour-next>Next screen<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</div></div></div></section>
+
+<section class="section start" id="how"><div class="container"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">How it works</p><h2>From site check to commission</h2></div>
+<ol class="steps steps-4">
+<li><span class="step-num">1</span><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-globe"/></svg><h3>Check the site</h3><p>Find out if nbn<sup>®</sup> is available at your customer’s address before you quote.</p></li>
+<li><span class="step-num">2</span><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-people"/></svg><h3>Add the customer</h3><p>Add a new customer from the Customers screen.</p></li>
+<li><span class="step-num">3</span><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-portal"/></svg><h3>Keep an eye on accounts</h3><p>Check balances and status, and spot a blocked account early.</p></li>
+<li><span class="step-num">4</span><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-chart"/></svg><h3>See what you earned</h3><p>Review your commissions and download them as a CSV file.</p></li>
+</ol></div></section>
+
+<section class="section" id="security"><div class="container"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Security and support</p><h2>Protected, with local help behind it</h2></div>
+<div class="feature-grid cols-3"><article class="feature"><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-shield"/></svg><h3>Two-factor authentication</h3><p>Add a second step to your login from your account page. We recommend it for every user.</p></article><article class="feature"><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-chart"/></svg><h3>Operational status</h3><p>Check the <a href="https://status.breezeconnect.com.au/">live status of Breeze services</a> before you start troubleshooting.</p></article><article class="feature"><svg class="f-icon" aria-hidden="true" viewBox="0 0 64 64"><use href="#f-headset"/></svg><h3>Australian support</h3><p>Stuck on something? Open a ticket or call the local Breeze team through the <a href="support.html">support centre</a>.</p></article></div></div></section>
+
+<section class="section alt" id="questions"><div class="container"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Questions</p><h2>Before you sign up</h2></div>
+<div class="faq">
+<details><summary>Who can use the portal?</summary><p>Breeze Connect partners: Australian IT resellers, MSPs and system integrators. Breeze is channel only and does not sell direct to your customers.</p></details>
+<details><summary>How do I get access?</summary><p><a href="become-a-partner.html">Send a partner enquiry</a>. The partner team will call to discuss your business, then set you up with portal access and training.</p></details>
+<details><summary>What if I can’t find an address in the nbn® check?</summary><p>Try the Advanced search tab, or use the location ID if you have it.</p></details>
+<details><summary>Can I export my commissions?</summary><p>Yes. The Commissions screen has a download button that saves them as a CSV file.</p></details>
+</div></div></section>
+
+<section class="cta-band"><div class="container cta-inner"><div><h2>Ready for your own login?</h2><p>Become a Breeze partner to get portal access and training for your team.</p></div><div class="cta-actions"><a class="btn btn-primary" href="become-a-partner.html">Become a partner<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-light" href="contact.html#enquiry">Talk to the partner team</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+<div class="footer-brand"><a href="index.html" class="brand brand--light" aria-label="Breeze Connect home"><img src="assets/breeze-connect-logo-light.png" width="191" height="34" alt="Breeze Connect"><small class="brand-tag">powered by Leader</small></a>
+<p>Australian channel-only telco for IT resellers, MSPs and system integrators.</p>
+<address><a href="tel:1300127339">1300 127 339</a><br><a href="mailto:help@breezeconnect.com.au">help@breezeconnect.com.au</a><br>165 Franklin Street, Adelaide SA 5000<br>Monday to Friday, 9:00 am to 5:30 pm</address></div>
+<nav aria-label="Services"><h2>Services</h2><ul><li><a href="business-nbn.html">Business nbn® and fibre</a></li><li><a href="mobile-data.html">4G and 5G mobile data</a></li><li><a href="3cx-hosted.html">BreezeCX hosted 3CX</a></li><li><a href="hosted-pbx.html">Hosted PBX</a></li><li><a href="sip-trunks.html">SIP trunks</a></li><li><a href="wholesale-voip.html">Wholesale VoIP</a></li><li><a href="teams-calling.html">Microsoft Teams Calling</a></li><li><a href="teams-rooms.html">Microsoft Teams Rooms</a></li><li><a href="inbound-numbers.html">Numbers and number hosting</a></li><li><a href="sms-broadcasting.html">SMS broadcasting</a></li></ul></nav>
+<nav aria-label="Partners"><h2>Partners</h2><ul><li><a href="partners.html">Why partner with Breeze</a></li><li><a href="become-a-partner.html">Become a partner</a></li><li><a href="partners.html#nfr">NFR plans</a></li><li><a href="connected-clinic.html">Use case: connected clinic</a></li><li><a href="partner-portal.html">Partner portal</a></li><li><a href="https://portal.breezeconnect.com.au/">Partner login</a></li><li><a href="https://leadersystems.com.au/become-a-reseller/">Become a Leader reseller</a></li></ul></nav>
+<nav aria-label="Support and company"><h2>Support</h2><ul><li><a href="support.html">Support centre</a></li><li><a href="support.html#migration">Migration and porting</a></li><li><a href="https://status.breezeconnect.com.au/">Service status</a></li><li><a href="https://paymybill.breezeconnect.com.au/">Pay my bill</a></li><li><a href="policies.html">Policies and CIS documents</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></nav>
+</div>
+<div class="container footer-base"><p>© 2026 Breeze Connect. nbn<sup>®</sup> is a registered trademark of nbn co limited. Microsoft and Microsoft Teams are trademarks of the Microsoft group of companies. 3CX is a trademark of 3CX Ltd.</p></div>
+</footer>
+<a class="mobile-cta btn btn-primary" href="become-a-partner.html">Become a partner</a>
+</body>
+</html>

@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from pages_home import home
 import pages_services as s
 import pages_other as o
+from pages_portal import portal
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,6 +30,7 @@ PAGES = {
     "3cx-phone-system.html": s.three_cx,
     "connected-clinic.html": o.clinic,
     "partners.html": o.partners,
+    "partner-portal.html": portal,
     "become-a-partner.html": o.become,
     "contact.html": o.contact,
     "support.html": o.support,

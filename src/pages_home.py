@@ -12,7 +12,8 @@ def clinic_cards():
          "<p class='card-meta'>Teams Operator Connect from $3.95 per user per month PAYG inc. GST. Requires Microsoft 365 with Teams Phone.</p>",
          [("teams-calling.html", "View Teams plans"), ("inbound-numbers.html", "Explore 1300 and 1800 numbers"), ("pro-services.html", "Explore handsets, headsets and staging")]),
         ("Send appointment reminders",
-         mock(m_sms(), "blue", "Mock-up: an appointment reminder SMS on a patient’s phone"),
+         ('<img class="cc-photo" src="assets/photos/appointment-reminder.jpg" width="900" height="693" loading="lazy" '
+          'alt="A close-up of hands holding a phone, with an SMS reminder of an appointment tomorrow at 10:00 am and a Reply STOP opt-out">'),
          "<p>The clinic sends appointment reminders by SMS from an easy-to-use portal, using its own sender ID or a dedicated mobile number.</p>"
          "<p class='card-meta'>SMS gateway from $10 per month inc. GST. Every commercial message must include an opt-out under the Spam Act 2003.</p>",
          [("sms-broadcasting.html", "View SMS rates")]),
@@ -70,6 +71,14 @@ def home():
 
 </div></section>
 
+<section class="section portal portal--light" id="portal"><div class="container portal-inner">
+<div><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Run every customer service from one self-service portal</h2>
+<p>Order, change and support services without waiting on email. The Breeze partner portal puts the day-to-day work in your hands.</p>
+<ul class="feature-list">{pf}</ul>
+<div class="portal-actions"><a class="btn btn-light" href="partner-portal.html#tour">Take the portal tour{ui("arrow")}</a><button type="button" class="btn btn-ghost" data-play="portal-video">{ui("play")}Watch the portal demo</button><a class="text-link" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
+<div>{portal_video()}</div>
+</div></section>
+
 <section class="proof" aria-label="About Breeze Connect"><div class="container"><ul class="proof-list">
 <li>{feat("f-flag")}<span><strong>100% Australian owned</strong>Head office in Adelaide, South Australia</span></li>
 <li>{feat("f-shield")}<span><strong>Channel only</strong>No direct sales to your customers</span></li>
@@ -89,13 +98,6 @@ def home():
     ("f-calendar-check", "No lock-in contracts", "Services have a one-month minimum term. Your customers stay because the service is good, not because a contract says so."),
 ], 4) + f'<p class="center-actions">{btn("partners.html", "Why partners choose Breeze", "ghost", True)}</p>', "why", "why", ("Why partners choose Breeze", "Built for the channel, not in competition with it", ""))}
 
-<section class="section portal" id="portal"><div class="container portal-inner">
-<div><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Run every customer service from one self-service portal</h2>
-<p>Order, change and support services without waiting on email. The Breeze partner portal puts the day-to-day work in your hands.</p>
-<ul class="feature-list">{pf}</ul>
-<div class="portal-actions"><button type="button" class="btn btn-light" data-play="portal-video">{ui("play")}Watch the portal demo</button><a class="text-link" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
-<div>{portal_video()}</div>
-</div></section>
 
 {section(deal_cards([
     dict(media=mock(m_teams_call("Breeze Clinic bookings", "1300 number", "Reception"), "teal", "Mock-up: a call ringing in Microsoft Teams"), cat="Microsoft Teams",

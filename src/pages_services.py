@@ -171,6 +171,36 @@ def hosted_pbx():
 
 
 # ---------------------------------------------------------------- SIP trunks
+def sip_selector():
+    """Interactive line selector. Every figure is from the SIP trunking CIS documents (PAYG, Unlimited and PLUS)."""
+    import json
+    data = {
+        "payg": {"1": 7, "2": 12, "4": 21, "8": 23, "16": 38, "32": 65, "64": 110},
+        "unl": {"1": 58, "2": 116, "3": 174, "4": 227, "8": 446, "16": 876},
+        "plus": {"1": 59, "2": 118, "3": 177, "4": 232, "8": 456, "16": 896, "32": 1760},
+        "dids": {"1": 1, "2": 2, "3": 3, "4": 5, "8": 10, "16": 20, "32": 50},
+        "mins": {"1": 1000, "2": 2000, "3": 3000, "4": 4000, "8": 8000, "16": 16000, "32": 32000},
+    }
+    lines = [1, 2, 3, 4, 8, 16, 32, 64]
+    btns = "".join(f'<button type="button" class="line-btn" data-lines="{n}" aria-pressed="{"true" if n == 4 else "false"}">{n}</button>' for n in lines)
+    def card(key, name, price, note_txt, cis_html, extra=""):
+        return (f'<article class="sel-card sel-card--{key}" data-plan="{key}"><h4>{name}</h4>'
+                f'<p class="sel-price"><b data-price>{price}</b><span data-unit>/month</span></p>'
+                f'<p class="sel-note" data-note>{note_txt}</p>{extra}<p class="sel-cis">{cis_html}</p></article>')
+    cards = (card("payg", "PAYG", "$21", "Calls charged as you make them: local and national 9c per call, Australian mobiles 14c per minute plus 14c connection fee.", cis("breezeconnectsiptrunkingpayg-cis.pdf", "PAYG CIS"))
+             + card("unl", "Unlimited", "$227", "Unlimited local, national, 13/1300 and Australian mobile calls, subject to the fair use policy.", cis("breezeconnectsiptrunkingunlimited-cis.pdf", "Unlimited CIS"))
+             + card("plus", "PLUS", "$232", "Local and national calls included, plus a monthly allowance of Australian mobile minutes and fixed DIDs.", cis("breezeconnectsiptrunkingplus-cis.pdf", "PLUS CIS")))
+    return f'''<div class="line-selector" data-sip='{json.dumps(data)}'>
+<div class="ls-pick"><h3>Choose number of lines</h3><p class="ls-help">One line is one concurrent call.</p>
+<div class="line-btns" role="group" aria-label="Number of lines">{btns}</div>
+<p class="ls-help">Need more than 64 lines? <a href="contact.html#enquiry">Talk to presales</a>.</p></div>
+<div class="ls-result" aria-live="polite"><h3>Your plan pricing <span class="ls-for">(for <span data-lines-label>4</span> lines)</span></h3>
+<div class="sel-cards">{cards}</div>
+<div class="plus-strip" data-plus-strip><b>PLUS</b><span>{ui("phone")}<span><b data-dids>5</b> fixed DIDs</span></span><span>{ui("m-sim", "icon")}<span><b data-mins>4,000</b> mobile minutes</span></span></div>
+<p class="fine-print">Prices inc. GST per month, excluding call charges where stated. From the Breeze Connect SIP trunking Critical Information Summaries.</p>
+<a class="btn btn-primary" href="contact.html#enquiry">Quote this SIP trunk{ui("arrow")}</a></div></div>'''
+
+
 def sip():
     hero = page_hero("Voice", "SIP trunk plans",
                      "Connect a compatible business phone system to Breeze. Choose the number of concurrent calls, then compare PAYG, Unlimited and PLUS plans.",
@@ -194,7 +224,8 @@ def sip():
     packs = table(["Mobile pack", "5,000", "10,000", "15,000", "25,000", "50,000", "100,000"],
                   [["Per month", "$250", "$500", "$750", "$1,250", "$2,000", "$3,500"]],
                   "Mobile packs for PLUS plans", "Extra minutes for calls to Australian mobiles, added to an eligible PLUS plan. " + cis("breezeconnectmobilepacksforplus-cis.pdf", "Mobile Packs CIS"), "wide")
-    plans = section(f'<div class="plan-stack">{payg}{unl}{plus}{packs}</div>', "plans-section", "plans",
+    plans = section(sip_selector() + f'<details class="all-prices"><summary>See every SIP price in a table</summary><div class="plan-stack">{payg}{unl}{plus}</div></details>'
+                    + f'<h3 class="sub-head">Add more mobile minutes to PLUS</h3>{packs}', "plans-section", "plans",
                     ("Plans", "SIP trunking plans", GST + " Plans include calls to 1800 numbers and other Breeze Connect numbers. " + MIN1))
     policy = section(f'''<div class="split"><div><h3>Unlimited plans usage policy</h3><p>Unlimited plans are not permitted for:</p>
 <ul class="ticks plain"><li>Telemarketing and cold calling</li><li>Continuous call forwarding or conferencing</li><li>Re-supplying or reselling any service on the network</li><li>Auto-dialling or robocalls</li><li>Call centres or telephone-based marketing businesses</li><li>Telehealth</li></ul></div>

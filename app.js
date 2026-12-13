@@ -142,6 +142,120 @@
     tabLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) tabObs.observe(t); });
   }
 
+  // ---------------------------------------------------------------- SIP trunk line selector (figures from the SIP CIS documents)
+  document.querySelectorAll('.line-selector').forEach(function (box) {
+    var data = JSON.parse(box.getAttribute('data-sip'));
+    var fmt = function (n) { return n.toLocaleString('en-AU'); };
+    function show(lines) {
+      box.querySelectorAll('.line-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lines === lines)); });
+      box.querySelector('[data-lines-label]').textContent = lines;
+      ['payg', 'unl', 'plus'].forEach(function (k) {
+        var card = box.querySelector('[data-plan="' + k + '"]');
+        var price = data[k][lines];
+        card.classList.toggle('is-na', price === undefined);
+        card.querySelector('[data-price]').textContent = price === undefined ? 'Not offered at ' + lines + ' lines' : '$' + fmt(price);
+        card.querySelector('[data-unit]').hidden = price === undefined;
+      });
+      var strip = box.querySelector('[data-plus-strip]');
+      var has = data.dids[lines] !== undefined;
+      strip.classList.toggle('is-na', !has);
+      box.querySelector('[data-dids]').textContent = has ? fmt(data.dids[lines]) : '–';
+      box.querySelector('[data-mins]').textContent = has ? fmt(data.mins[lines]) : '–';
+    }
+    box.querySelectorAll('.line-btn').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.lines); }); });
+    show('4');
+  });
+
+  // ---------------------------------------------------------------- Partner portal tour (sample data only, nothing is sent)
+  document.querySelectorAll('[data-tour]').forEach(function (tour) {
+    var all = function (sel) { return Array.prototype.slice.call(tour.querySelectorAll(sel)); };
+    var tabs = all('[role="tab"]');
+    var order = tabs.map(function (t) { return t.dataset.screen; });
+    var prev = tour.querySelector('[data-tour-prev]');
+    var next = tour.querySelector('[data-tour-next]');
+    var toast = tour.querySelector('[data-tour-toast]');
+    var toastTimer = null;
+    var current = 0;
+
+    function say(text) {
+      clearTimeout(toastTimer);
+      toast.textContent = text;
+      if (text) toastTimer = setTimeout(function () { toast.textContent = ''; }, 6000);
+    }
+    function show(name) {
+      current = order.indexOf(name);
+      say('');
+      tabs.forEach(function (t, i) {
+        t.setAttribute('aria-selected', String(i === current));
+        t.tabIndex = i === current ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = i !== current;
+      });
+      all('.pa-side [data-go]').forEach(function (b) {
+        if (b.dataset.go === name) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      all('[data-caption]').forEach(function (c) { c.hidden = c.dataset.caption !== name; });
+      prev.disabled = current === 0;
+      next.disabled = current === order.length - 1;
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.dataset.screen); });
+      t.addEventListener('keydown', function (e) {
+        var to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        show(order[to]);
+        tabs[to].focus();
+      });
+    });
+    all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
+    prev.addEventListener('click', function () { show(order[current - 1]); });
+    next.addEventListener('click', function () { show(order[current + 1]); });
+    all('[data-tour-say]').forEach(function (b) { b.addEventListener('click', function () { say(b.dataset.tourSay); }); });
+
+    var dark = tour.querySelector('[data-tour-dark]');
+    dark.addEventListener('click', function () {
+      dark.setAttribute('aria-pressed', String(tour.querySelector('.pa').classList.toggle('is-dark')));
+    });
+
+    // Customer search
+    var filter = tour.querySelector('[data-tour-filter]');
+    function runFilter() {
+      var name = filter.elements.namedItem('name').value.trim().toLowerCase();
+      var type = filter.elements.namedItem('type').value;
+      var status = filter.elements.namedItem('status').value;
+      var shown = all('#screen-customers tbody tr').filter(function (r) {
+        var ok = r.cells[0].textContent.toLowerCase().indexOf(name) !== -1 && (!type || r.dataset.type === type) && (!status || r.dataset.status === status);
+        r.hidden = !ok;
+        return ok;
+      }).length;
+      tour.querySelector('.pa-empty').hidden = shown > 0;
+      tour.querySelector('[data-tour-count]').textContent = shown ? 'Showing 1-' + shown + ' of ' + shown : 'No items found';
+    }
+    filter.addEventListener('submit', function (e) { e.preventDefault(); runFilter(); });
+    filter.addEventListener('input', runFilter);
+
+    // nbn check
+    var nbn = tour.querySelector('[data-tour-nbn]');
+    var field = nbn.elements.namedItem('q');
+    var terms = nbn.elements.namedItem('terms');
+    var modes = all('[data-mode]');
+    function ready() { nbn.querySelector('.pa-btn').disabled = !(terms.checked && field.value.trim()); }
+    modes.forEach(function (m, i) {
+      m.addEventListener('click', function () {
+        modes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === m)); });
+        nbn.querySelector('[data-mode-label]').textContent = m.dataset.mode;
+        field.value = i === 1 ? 'Sample location ID' : '1 Sample Street, Adelaide SA 5000';
+        ready();
+      });
+    });
+    nbn.addEventListener('input', ready);
+    nbn.addEventListener('submit', function (e) {
+      e.preventDefault();
+      say('In the live portal, this checks whether nbn® is available at the site.');
+    });
+  });
+
   // ---------------------------------------------------------------- Enquiry forms
   // There is no form backend yet, so a valid form opens the visitor's email app with the enquiry filled in.
   document.querySelectorAll('form.enquiry').forEach(function (form) {

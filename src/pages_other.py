@@ -73,7 +73,7 @@ def partners():
     pf = "".join(f'<li>{ui("check")}<span>{E(x)}</span></li>' for x in ["Easy nbn® ordering", "Create SIP trunks", "Order Teams calling", "Inbound services", "SMS portal", "View call records", "Plan change flexibility", "View service status", "Billing and invoice management", "Secured MFA login"])
     portal = f'''<section class="section portal" id="portal"><div class="container portal-inner"><div><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Be in complete control</h2>
 <p>The Breeze partner portal puts ordering, changes, numbers and billing in your hands.</p><ul class="feature-list">{pf}</ul>
-<div class="portal-actions"><button type="button" class="btn btn-light" data-play="portal-video">{ui("play")}Watch the portal demo</button><a class="text-link" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
+<div class="portal-actions"><a class="btn btn-light" href="partner-portal.html#tour">Take the portal tour{ui("arrow")}</a><button type="button" class="btn btn-ghost" data-play="portal-video">{ui("play")}Watch the portal demo</button><a class="text-link" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
 <div>{portal_video()}</div></div></section>'''
     nfr = section(table(["NFR plan", "Per month (inc. GST)", "Document"],
                         [["SIP trunking NFR, 2 lines", "$0", cis("breezeconnectsiptrunkingnfr-cis.pdf", "CIS")], ["SIP trunking NFR, 4 lines", "$9", cis("breezeconnectsiptrunkingnfr-cis.pdf", "CIS")],

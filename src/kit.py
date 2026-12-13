@@ -3,6 +3,7 @@
 Run `python3 src/build.py` from the breeze-connect folder to regenerate every page.
 """
 import html
+import os
 
 E = html.escape
 
@@ -141,19 +142,15 @@ def m_router(primary="Business nbn®", backup="4G / 5G backup"):
             f'<div class="status-chip chip-standby"><span></span>{E(backup)}: standby</div></div>')
 
 
+def read_src(name):
+    """Read a markup file kept beside this script."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding="utf-8") as f:
+        return f.read().strip()
+
+
 def m_portal(title="Partner portal"):
-    rows = "".join(f'<div class="pt-row"><span>{a}</span><em class="{c}">{b}</em></div>' for a, b, c in [
-        ("Breeze Clinic · nbn® Pro 100", "Active", "ok"),
-        ("Breeze Clinic · Teams Operator Connect", "Active", "ok"),
-        ("Breeze Clinic · SMS gateway", "Active", "ok"),
-        ("New order · SIP trunk 4 lines", "In progress", "wait"),
-    ])
-    screen = ('<div class="portal-ui"><aside><b>Breeze</b><span class="on">Services</span><span>Orders</span>'
-              '<span>Numbers</span><span>Call records</span><span>Billing</span></aside>'
-              f'<div class="pt-main"><div class="pt-title">Customer services</div>{rows}'
-              '<div class="pt-tiles"><div><small>Services</small><b>24</b></div><div><small>Open orders</small><b>3</b></div>'
-              '<div><small>Tickets</small><b>1</b></div></div></div></div>')
-    return browser(screen, title)
+    """Illustrated portal, matching the real portal menu. Sample customers only."""
+    return browser(read_src("portal-mock.html"), title)
 
 
 def portal_video():
@@ -227,7 +224,7 @@ PARTNER_MENU = [
     ("partners.html#nfr", "m-teams", "NFR plans", "Use Breeze in your own office"),
     ("partners.html#start", "m-book", "Getting started and training", "Three steps to your first customer"),
     ("connected-clinic.html", "m-heart", "Use case: connected clinic", "Six services working together"),
-    ("https://portal.breezeconnect.com.au/", "m-login", "Partner portal", "Orders, services and billing"),
+    ("partner-portal.html", "m-login", "Partner portal", "Take an interactive tour"),
 ]
 
 SUPPORT_MENU = [
@@ -275,7 +272,7 @@ def header(active=""):
     svc_panel = _panel("Use case", "How a connected clinic works", "connected-clinic.html", "See the clinic",
                        '<span class="mini-phone"><span class="mini-bubble">Reminder: appointment tomorrow at 10:00 am</span></span>'
                        '<span class="mini-call"><b>Bookings line</b><small>Microsoft Teams</small></span>')
-    partner_panel = _panel("Partner portal", "Run every customer service in one place", "partners.html#portal", "See the portal",
+    partner_panel = _panel("Partner portal", "Run every customer service in one place", "partner-portal.html", "Take the tour",
                            '<span class="mini-browser"><i></i><i></i><i></i><span></span><span></span><span></span></span>', "teal")
     support_panel = _panel("Moving a customer?", "Plan the migration with our local team", "support.html#migration", "Open the checklist",
                            '<span class="mini-ticket"><b>Port request</b><span class="d"></span><span class="d"></span><span></span></span>', "blue")
@@ -320,7 +317,7 @@ def footer():
 <p>Australian channel-only telco for IT resellers, MSPs and system integrators.</p>
 <address><a href="tel:1300127339">1300 127 339</a><br><a href="mailto:help@breezeconnect.com.au">help@breezeconnect.com.au</a><br>165 Franklin Street, Adelaide SA 5000<br>Monday to Friday, 9:00 am to 5:30 pm</address></div>
 <nav aria-label="Services"><h2>Services</h2><ul>{svc}</ul></nav>
-<nav aria-label="Partners"><h2>Partners</h2><ul><li><a href="partners.html">Why partner with Breeze</a></li><li><a href="become-a-partner.html">Become a partner</a></li><li><a href="partners.html#nfr">NFR plans</a></li><li><a href="connected-clinic.html">Use case: connected clinic</a></li><li><a href="https://portal.breezeconnect.com.au/">Partner portal</a></li><li><a href="https://leadersystems.com.au/become-a-reseller/">Become a Leader reseller</a></li></ul></nav>
+<nav aria-label="Partners"><h2>Partners</h2><ul><li><a href="partners.html">Why partner with Breeze</a></li><li><a href="become-a-partner.html">Become a partner</a></li><li><a href="partners.html#nfr">NFR plans</a></li><li><a href="connected-clinic.html">Use case: connected clinic</a></li><li><a href="partner-portal.html">Partner portal</a></li><li><a href="https://portal.breezeconnect.com.au/">Partner login</a></li><li><a href="https://leadersystems.com.au/become-a-reseller/">Become a Leader reseller</a></li></ul></nav>
 <nav aria-label="Support and company"><h2>Support</h2><ul><li><a href="support.html">Support centre</a></li><li><a href="support.html#migration">Migration and porting</a></li><li><a href="https://status.breezeconnect.com.au/">Service status</a></li><li><a href="https://paymybill.breezeconnect.com.au/">Pay my bill</a></li><li><a href="policies.html">Policies and CIS documents</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></nav>
 </div>
 <div class="container footer-base"><p>© 2026 Breeze Connect. nbn<sup>®</sup> is a registered trademark of nbn co limited. Microsoft and Microsoft Teams are trademarks of the Microsoft group of companies. 3CX is a trademark of 3CX Ltd.</p></div>
