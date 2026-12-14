@@ -169,13 +169,12 @@
   // ---------------------------------------------------------------- Partner portal tour (sample data only, nothing is sent)
   document.querySelectorAll('[data-tour]').forEach(function (tour) {
     var all = function (sel) { return Array.prototype.slice.call(tour.querySelectorAll(sel)); };
-    var tabs = all('[role="tab"]');
+    var tabs = all('.tour-list button');
     var order = tabs.map(function (t) { return t.dataset.screen; });
-    var prev = tour.querySelector('[data-tour-prev]');
-    var next = tour.querySelector('[data-tour-next]');
     var toast = tour.querySelector('[data-tour-toast]');
     var toastTimer = null;
     var current = 0;
+    var elapsed = 0;
 
     function say(text) {
       clearTimeout(toastTimer);
@@ -184,38 +183,187 @@
     }
     function show(name) {
       current = order.indexOf(name);
+      closeNew();
+      if (name !== 'nbn') setMode(0); // back to the short form, so the tour keeps its height
       say('');
       tabs.forEach(function (t, i) {
-        t.setAttribute('aria-selected', String(i === current));
-        t.tabIndex = i === current ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = i !== current;
+        t.setAttribute('aria-expanded', String(i === current));
+        t.closest('.tour-item').classList.toggle('is-open', i === current);
+        tour.querySelector('#screen-' + t.dataset.screen).hidden = i !== current;
       });
       all('.pa-side [data-go]').forEach(function (b) {
         if (b.dataset.go === name) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
-      all('[data-caption]').forEach(function (c) { c.hidden = c.dataset.caption !== name; });
-      prev.disabled = current === 0;
-      next.disabled = current === order.length - 1;
+      elapsed = 0;
+      paint();
     }
 
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t.dataset.screen); });
-      t.addEventListener('keydown', function (e) {
-        var to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
-        if (to === undefined) return;
-        e.preventDefault();
-        show(order[to]);
-        tabs[to].focus();
-      });
-    });
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.screen); }); });
     all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
-    prev.addEventListener('click', function () { show(order[current - 1]); });
-    next.addEventListener('click', function () { show(order[current + 1]); });
     all('[data-tour-say]').forEach(function (b) { b.addEventListener('click', function () { say(b.dataset.tourSay); }); });
+
+    // Autorotation: each screen gets data-tour-seconds, shown by the line under its list item, then the tour moves on and loops.
+    // It waits while the tour is off screen, the mouse is over the portal or the keyboard is in use, and stops once someone uses the portal.
+    var portal = tour.querySelector('.pa');
+    var playBtn = tour.querySelector('[data-tour-play]');
+    var duration = (Number(tour.dataset.tourSeconds) || 7) * 1000;
+    var playing = false;
+    var inView = !('IntersectionObserver' in window);
+    var hovering = false;
+    var last = 0;
+
+    function paint() {
+      tabs[current].closest('.tour-item').style.setProperty('--progress', Math.min(elapsed / duration, 1));
+    }
+    function keyboardInUse() {
+      var f = document.activeElement;
+      return f !== playBtn && tour.contains(f) && f.matches(':focus-visible');
+    }
+    function tick(now) {
+      if (!playing) return;
+      var step = Math.min(now - last, 250);
+      last = now;
+      if (inView && !hovering && !keyboardInUse()) {
+        elapsed += step;
+        if (elapsed >= duration) show(order[(current + 1) % order.length]); else paint();
+      }
+      requestAnimationFrame(tick);
+    }
+    function setPlaying(on) {
+      if (on === playing) return;
+      playing = on;
+      playBtn.querySelector('span').textContent = on ? 'Pause' : 'Play';
+      playBtn.querySelector('use').setAttribute('href', on ? '#t-pause' : '#t-play');
+      if (on) { last = performance.now(); requestAnimationFrame(tick); }
+    }
+    playBtn.hidden = false;
+    playBtn.addEventListener('click', function () { setPlaying(!playing); });
+    portal.addEventListener('pointerenter', function (e) { hovering = e.pointerType === 'mouse'; });
+    portal.addEventListener('pointerleave', function () { hovering = false; });
+    ['click', 'input'].forEach(function (type) { portal.addEventListener(type, function () { setPlaying(false); }); });
+    if (!inView) {
+      new IntersectionObserver(function (entries) { inView = entries[entries.length - 1].isIntersecting; }, { threshold: 0.2 }).observe(tour);
+    }
+    playing = true;
+    setPlaying(false);
+    if (!reduce) setPlaying(true);
 
     var dark = tour.querySelector('[data-tour-dark]');
     dark.addEventListener('click', function () {
       dark.setAttribute('aria-pressed', String(tour.querySelector('.pa').classList.toggle('is-dark')));
+    });
+
+    // New Customer windows, following the live portal. Nothing is saved or sent, and the name and ID fields only
+    // ever fill with sample text, so visitors cannot type real identity details into a public page.
+    var modal = tour.querySelector('[data-nc]');
+    var confirmBox = tour.querySelector('[data-nc-confirm]');
+    var typeStep = tour.querySelector('[data-nc-step="type"]');
+    var details = tour.querySelector('[data-nc-step="details"]');
+    var openBtn = tour.querySelector('[data-nc-open]');
+    var abn = details.elements.namedItem('abn');
+    var searchBtn = tour.querySelector('[data-nc-search]');
+    var nextBtn = tour.querySelector('[data-nc-next]');
+    var ncMsg = tour.querySelector('[data-nc-msg]');
+    var idType = tour.querySelector('[data-nc-id]');
+    var idState = tour.querySelector('[data-nc-state]');
+    var searched = false;
+
+    function setInert(on) { all('.pa-top, .pa-body').forEach(function (el) { el.inert = on; }); }
+    function closeNew() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      confirmBox.hidden = true;
+      modal.inert = false;
+      setInert(false);
+    }
+    function finishNew() { closeNew(); openBtn.focus({ preventScroll: true }); }
+    function kind() { return details.elements.namedItem('kind').value; }
+    function refresh() {
+      all('[data-nc-kind]').forEach(function (k) { k.hidden = k.dataset.ncKind !== kind(); });
+      var passport = idType.value === 'passport';
+      idState.hidden = passport;
+      tour.querySelector('[data-nc-idno]').textContent = passport ? 'Passport No' : 'Licence No';
+      searchBtn.disabled = !abn.value.trim();
+      nextBtn.disabled = kind() === 'business' ? !searched : !Array.prototype.every.call(
+        details.querySelectorAll('[data-nc-kind="personal"] input, [data-nc-kind="personal"] select'),
+        function (f) { return f.value || f.closest('[hidden]'); });
+    }
+    function demoNote() {
+      ncMsg.textContent = kind() === 'business' ? 'Demo only. Nothing is saved or sent.' : 'Demo only. Select a field to fill it with sample details. Nothing is saved or sent.';
+    }
+    // Keeps the top of a window clear of the sticky site header
+    function reveal(el) {
+      var top = el.getBoundingClientRect().top;
+      if (top < 90) window.scrollBy({ top: top - 96, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function step(el) {
+      typeStep.hidden = el !== typeStep;
+      details.hidden = el !== details;
+      el.focus({ preventScroll: true });
+      reveal(el);
+    }
+    function askCancel() {
+      confirmBox.hidden = false;
+      modal.inert = true;
+      tour.querySelector('[data-nc-no]').focus({ preventScroll: true });
+    }
+    function keepGoing() {
+      confirmBox.hidden = true;
+      modal.inert = false;
+      tour.querySelector('[data-nc-cancel]').focus({ preventScroll: true });
+    }
+    function searchAbn() {
+      if (!abn.value.trim()) return;
+      searched = true;
+      refresh();
+      ncMsg.textContent = 'In the live portal, this searches the Australian Business Register and fills in the business details for you.';
+    }
+
+    openBtn.addEventListener('click', function () {
+      say('');
+      modal.hidden = false;
+      setInert(true);
+      step(typeStep);
+    });
+    tour.querySelector('[data-nc-close]').addEventListener('click', finishNew);
+    all('[data-nc-info]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = (open ? '- ' : '+ ') + 'information';
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+      });
+    });
+    all('[data-nc-type]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        details.reset();
+        searched = false;
+        tour.querySelector('[data-nc-name]').textContent = b.dataset.ncType;
+        refresh();
+        demoNote();
+        step(details);
+      });
+    });
+    details.addEventListener('change', function (e) { refresh(); if (e.target.name === 'kind') { demoNote(); reveal(details); } });
+    abn.addEventListener('input', function () { searched = false; refresh(); });
+    abn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); searchAbn(); } });
+    searchBtn.addEventListener('click', searchAbn);
+    all('[data-fill]').forEach(function (f) {
+      function fillIn() { f.value = f.dataset.fill; refresh(); }
+      f.addEventListener('click', fillIn);
+      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fillIn(); } });
+    });
+    all('[data-nc-say]').forEach(function (b) { b.addEventListener('click', function () { ncMsg.textContent = b.dataset.ncSay; }); });
+    details.addEventListener('submit', function (e) {
+      e.preventDefault();
+      ncMsg.textContent = 'That’s the end of the demo. In the live portal, Next continues to the following step.';
+    });
+    tour.querySelector('[data-nc-cancel]').addEventListener('click', askCancel);
+    tour.querySelector('[data-nc-no]').addEventListener('click', keepGoing);
+    tour.querySelector('[data-nc-yes]').addEventListener('click', finishNew);
+    portal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || modal.hidden) return;
+      if (!confirmBox.hidden) keepGoing(); else if (!details.hidden) askCancel(); else finishNew();
     });
 
     // Customer search
@@ -240,16 +388,24 @@
     var field = nbn.elements.namedItem('q');
     var terms = nbn.elements.namedItem('terms');
     var modes = all('[data-mode]');
-    function ready() { nbn.querySelector('.pa-btn').disabled = !(terms.checked && field.value.trim()); }
-    modes.forEach(function (m, i) {
-      m.addEventListener('click', function () {
-        modes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === m)); });
-        nbn.querySelector('[data-mode-label]').textContent = m.dataset.mode;
-        field.value = i === 1 ? 'Sample location ID' : '1 Sample Street, Adelaide SA 5000';
-        ready();
-      });
-    });
+    var simple = tour.querySelector('[data-simple]');
+    var advanced = tour.querySelector('[data-adv]');
+    function ready() {
+      var filled = advanced.hidden ? field.value.trim() : Array.prototype.every.call(
+        advanced.querySelectorAll('input[required], select[data-must]'), function (f) { return f.value.trim(); });
+      nbn.querySelector('.pa-btn').disabled = !(terms.checked && filled);
+    }
+    function setMode(i) {
+      modes.forEach(function (x, n) { x.setAttribute('aria-pressed', String(n === i)); });
+      nbn.querySelector('[data-mode-label]').textContent = modes[i].dataset.mode;
+      field.value = i === 1 ? 'Sample location ID' : '1 Sample Street, Adelaide SA 5000';
+      simple.hidden = i === 2;
+      advanced.hidden = i !== 2;
+      ready();
+    }
+    modes.forEach(function (m, i) { m.addEventListener('click', function () { setMode(i); }); });
     nbn.addEventListener('input', ready);
+    nbn.addEventListener('change', ready);
     nbn.addEventListener('submit', function (e) {
       e.preventDefault();
       say('In the live portal, this checks whether nbn® is available at the site.');

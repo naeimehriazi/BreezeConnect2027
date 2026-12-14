@@ -1,0 +1,117 @@
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="t-pause" viewBox="0 0 24 24"><path d="M8.5 5.500v13M15.500 5.500v13"/></symbol>
+<symbol id="t-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+<symbol id="t-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5.500 5.500"/></symbol>
+<symbol id="t-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/></symbol>
+<symbol id="t-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14c2.2.8 3.5 2.5 3.5 5"/></symbol>
+<symbol id="t-dollar" viewBox="0 0 24 24"><path d="M12 2.5v19M16.5 7.5C15.8 5.800 14 5 12 5 9.500 5 7.500 6.200 7.500 8.400c0 4.800 9.500 2.300 9.500 7.200 0 2.200-2.200 3.400-5 3.400-2.500 0-4.300-1-5-2.800"/></symbol>
+<symbol id="t-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+<symbol id="t-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="t-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.5Z"/></symbol>
+<symbol id="t-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+<symbol id="t-add" viewBox="0 0 24 24"><circle cx="14" cy="8" r="3.5"/><path d="M7 19c0-3.5 3-5.5 7-5.5s7 2 7 5.5M5 7v6M2 10h6"/></symbol>
+</svg>
+<div class="tour" data-tour data-tour-seconds="7">
+<div class="tour-side">
+<ul class="tour-list" role="list" aria-label="Portal screens">
+<li class="tour-item is-open"><button type="button" id="tab-home" data-screen="home" aria-expanded="true" aria-controls="about-home"><svg class="icon" aria-hidden="true"><use href="#t-home"/></svg>Home</button>
+<div class="tour-desc" id="about-home"><div><p><b>Your business at a glance</b>See your account details, commission total and commission plan. Select <strong>History</strong> to open your commissions.</p></div></div></li>
+<li class="tour-item"><button type="button" id="tab-customers" data-screen="customers" aria-expanded="false" aria-controls="about-customers"><svg class="icon" aria-hidden="true"><use href="#t-people"/></svg>Customers</button>
+<div class="tour-desc" id="about-customers"><div><p><b>Find an account fast</b>Search by name, account type or status. Balances are in the list, and blocked accounts are marked in red so you can follow them up.</p></div></div></li>
+<li class="tour-item"><button type="button" id="tab-commissions" data-screen="commissions" aria-expanded="false" aria-controls="about-commissions"><svg class="icon" aria-hidden="true"><use href="#t-dollar"/></svg>Commissions</button>
+<div class="tour-desc" id="about-commissions"><div><p><b>See each sale</b>Each line shows the sale, your commission rate and the amount. Download the list as a CSV file for your own records.</p></div></div></li>
+<li class="tour-item"><button type="button" id="tab-nbn" data-screen="nbn" aria-expanded="false" aria-controls="about-nbn"><svg class="icon" aria-hidden="true"><use href="#t-globe"/></svg>nbn® check</button>
+<div class="tour-desc" id="about-nbn"><div><p><b>Qualify a site before you quote</b>Search by address, location ID or advanced search. Tick the terms box, then select <strong>Qualify</strong>.</p></div></div></li>
+</ul>
+<button type="button" class="tour-play" data-tour-play hidden><svg class="icon" aria-hidden="true"><use href="#t-pause"/></svg><span>Pause</span></button>
+</div>
+
+<div class="pa">
+<div class="pa-top"><img src="assets/breeze-connect-logo-light.png" width="191" height="34" alt="Breeze Connect"><span class="pa-sample">Sample data</span><button type="button" class="pa-icon-btn" data-tour-dark aria-pressed="false" aria-label="Dark mode">{{t:moon}}</button></div>
+<div class="pa-body">
+<div class="pa-side"><p class="pa-who"><b>Your Business</b>Dealer code 0000<small>Partner</small></p>
+<button type="button" data-go="home" aria-current="true">{{t:home}}Home</button>
+<button type="button" data-go="customers">{{t:people}}Customers<em>5</em></button>
+<button type="button" data-go="commissions">{{t:dollar}}Commissions</button>
+<button type="button" data-go="nbn">{{t:globe}}NBN</button>
+<a href="https://status.breezeconnect.com.au/">{{t:shield}}Operational Status</a></div>
+
+<div class="pa-main">
+<div class="pa-screen" role="group" id="screen-home" aria-labelledby="tab-home">
+<p class="pa-title">Your Business - Partner Home</p>
+<div class="pa-cards">
+<div class="pa-card pa-card--grey"><p class="pa-h">0000 - Your Business <span class="pa-pill pa-pill--blue">Partner</span></p><dl><dt>Company Name</dt><dd>Your Business</dd><dt>ABN / ACN</dt><dd>Your ABN</dd><dt>Dealer Code</dt><dd>0000</dd></dl></div>
+<div class="pa-card"><p class="pa-over">Partner commissions</p><p class="pa-big"><span aria-hidden="true">$ •••.••</span><span class="pa-sr">Your commission total</span></p><p>Commission Plan: <span class="pa-chip">Your plan</span></p><button type="button" class="pa-link" data-go="commissions">History</button></div>
+<div class="pa-card"><p class="pa-over">Address details</p><p class="pa-h">1 Sample Street, Adelaide</p><dl><dt>Suburb</dt><dd>Adelaide</dd><dt>State</dt><dd>South Australia</dd><dt>Postcode</dt><dd>5000</dd></dl></div>
+</div></div>
+
+<div class="pa-screen" role="group" id="screen-customers" aria-labelledby="tab-customers" hidden>
+<p class="pa-title">Your Business - Customers</p>
+<form class="pa-filter" data-tour-filter><label>Name<input type="text" name="name" autocomplete="off" placeholder="Try “clinic”"></label>
+<label>Account Type<select name="type"><option value="">Any</option><option>SIP Trunk</option><option>Hosted Extension</option></select></label>
+<label>Status<select name="status"><option value="">Active (all)</option><option>Blocked</option></select></label>
+<button type="submit">Search</button></form>
+<div class="pa-tablewrap"><table class="pa-table"><thead><tr><th scope="col">Customer</th><th scope="col">Account type</th><th scope="col">Balance</th><th scope="col">Contact</th><th scope="col">Address</th><th scope="col">Status</th></tr></thead><tbody>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Breeze Clinic</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>2 Sample Street, Adelaide SA</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr data-type="Hosted Extension" data-status="Active"><th scope="row">Harbour Dental</th><td>Hosted Extension</td><td>$0.00</td><td>Sample contact</td><td>14 Sample Road, Sydney NSW</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Northside Accounting</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>8 Sample Avenue, Brisbane QLD</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+<tr class="is-blocked" data-type="Hosted Extension" data-status="Blocked"><th scope="row">Corner Cafe</th><td>Hosted Extension</td><td>-$45.00</td><td>Sample contact</td><td>31 Sample Lane, Melbourne VIC</td><td><span class="pa-pill pa-pill--bad">Blocked</span></td></tr>
+<tr data-type="SIP Trunk" data-status="Active"><th scope="row">Westline Logistics</th><td>SIP Trunk</td><td>$0.00</td><td>Sample contact</td><td>5 Sample Drive, Perth WA</td><td><span class="pa-pill pa-pill--ok">Active</span></td></tr>
+</tbody></table><p class="pa-empty" hidden>No results found</p></div>
+<p class="pa-count" data-tour-count role="status">Showing 1-5 of 5</p>
+<button type="button" class="pa-fab" aria-label="New Customer" data-nc-open>{{t:add}}<span class="pa-tip" aria-hidden="true">New Customer</span></button></div>
+
+<div class="pa-screen" role="group" id="screen-commissions" aria-labelledby="tab-commissions" hidden>
+<p class="pa-title">Your Business - Commissions</p>
+<div class="pa-tablewrap"><table class="pa-table"><thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Description</th><th scope="col">Sale Amount</th><th scope="col">Commission %</th><th scope="col">Amount</th></tr></thead><tbody>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Breeze Clinic</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Harbour Dental</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+<tr><th scope="row">Sale date</th><td>Sale type</td><td>Northside Accounting</td><td>$ ••.••</td><td>Your rate</td><td>$ ••.••</td></tr>
+</tbody></table></div><p class="pa-count">Showing 1-3 of 3</p>
+<button type="button" class="pa-fab" aria-label="Download commissions" data-tour-say="In the live portal, this button downloads your commissions as a CSV file.">{{t:download}}</button></div>
+
+<div class="pa-screen" role="group" id="screen-nbn" aria-labelledby="tab-nbn" hidden>
+<p class="pa-title">Your Business - NBN Site Qualification</p>
+<form class="pa-card pa-nbn" data-tour-nbn novalidate><div class="pa-nbn-head"><p class="pa-over">NBN site qualification</p><span class="pa-pill pa-pill--new">New</span>{{t:globe}}</div>
+<div class="pa-modes" role="group" aria-label="Search method"><button type="button" aria-pressed="true" data-mode="Search for address">By address</button><button type="button" aria-pressed="false" data-mode="Location ID">Location ID</button><button type="button" aria-pressed="false" data-mode="Address details">Advanced search</button></div>
+<label data-simple><span data-mode-label>Search for address</span><input type="text" name="q" autocomplete="off" value="1 Sample Street, Adelaide SA 5000"></label>
+<div class="pa-adv" data-adv hidden>
+<p class="pa-hint">Input address and click ‘{{ui:check}} Qualify’ to check if NBN is available.</p><p class="pa-hint">If you are having trouble trying to find a specific address try the search with variations of the information.</p><p class="pa-hint">* mandatory</p>
+<div class="pa-adv-grid"><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Lot Number</span></label><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Plan Number</span></label>
+<label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Unit Number</span></label><label class="pa-field"><select required><option value=""></option><option>Apartment</option><option>Factory</option><option>Flat</option><option>Office</option><option>Shop</option><option>Suite</option><option>Unit</option><option>Warehouse</option></select><span>Unit Type</span></label>
+<label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Level Number</span></label><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Level Type</span></label>
+<div class="pa-adv-wide"><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Site Name</span></label></div>
+<div class="pa-adv-wide pa-adv-range"><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Road Number Start</span></label><i aria-hidden="true">–</i><label class="pa-field"><input type="text" placeholder=" " autocomplete="off"><span>Road Number Finish</span></label></div>
+<label class="pa-field"><input type="text" placeholder=" " autocomplete="off" required><span>Road Name *</span></label><label class="pa-field"><select required><option value=""></option><option>Avenue</option><option>Boulevard</option><option>Close</option><option>Court</option><option>Crescent</option><option>Drive</option><option>Highway</option><option>Lane</option><option>Parade</option><option>Place</option><option>Road</option><option>Street</option><option>Terrace</option><option>Way</option></select><span>Road Type</span></label>
+<label class="pa-field"><input type="text" placeholder=" " autocomplete="off" required><span>Town/Suburb *</span></label><label class="pa-field"><select required data-must><option value=""></option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select><span>State/Territory *</span></label>
+<label class="pa-field"><input type="text" placeholder=" " autocomplete="off" required><span>Postcode *</span></label><label class="pa-field"><input type="text" placeholder=" " value="Australia" disabled><span>Country</span></label></div></div>
+<div class="pa-terms"><p class="pa-terms-title" id="nbn-terms">NBN Provider Terms and Conditions</p><label class="pa-check"><input type="checkbox" name="terms" aria-describedby="nbn-terms"><span>I acknowledge the NBN provider terms and conditions. <small>Sample only. Nothing is accepted or sent.</small></span></label></div>
+<div class="pa-actions"><button type="submit" class="pa-btn" disabled>{{ui:check}}Qualify</button></div></form></div>
+</div></div>
+<p class="pa-toast" role="status" data-tour-toast></p>
+
+<div class="pa-modal" data-nc hidden>
+<div class="pa-dialog pa-dialog--type" role="dialog" aria-labelledby="nc-type-title" data-nc-step="type" tabindex="-1">
+<div class="pa-dlg-head"><p id="nc-type-title">Select Customer Account Type</p><button type="button" aria-label="Close" data-nc-close>{{ui:close}}</button></div>
+<div class="pa-types"><div><p class="pa-type">SIP Trunk</p><button type="button" class="pa-text" aria-expanded="false" aria-controls="nc-info-sip" data-nc-info>+ information</button><p class="pa-info" id="nc-info-sip" hidden>Connects the customer’s own compatible phone system to Breeze.</p><button type="button" class="pa-btn" data-nc-type="SIP Trunk" aria-label="Select SIP Trunk">Select</button></div><div><p class="pa-type">Hosted Extension</p><button type="button" class="pa-text" aria-expanded="false" aria-controls="nc-info-hosted" data-nc-info>+ information</button><p class="pa-info" id="nc-info-hosted" hidden>A cloud phone system priced per seat, with no phone system on site.</p><button type="button" class="pa-btn" data-nc-type="Hosted Extension" aria-label="Select Hosted Extension">Select</button></div></div>
+<p class="pa-dlg-foot">* <b>NBN</b>: Both customer types support NBN. If you are unsure select SIP Trunk (default).</p></div>
+
+<form class="pa-dialog" role="dialog" aria-labelledby="nc-step-title" data-nc-step="details" tabindex="-1" autocomplete="off" novalidate hidden>
+<div class="pa-dlg-head"><p id="nc-step-title">New <span data-nc-name>SIP Trunk</span> Customer: Step 1</p><button type="button" aria-label="Cancel new customer" data-nc-cancel>{{ui:close}}</button></div>
+<div class="pa-dlg-body"><p class="pa-dlg-sub">Customer Details</p>
+<div class="pa-radios" role="radiogroup" aria-label="Customer Type"><span aria-hidden="true">Customer Type</span><label><input type="radio" name="kind" value="business" checked>Business</label><label><input type="radio" name="kind" value="personal">Personal</label></div>
+<div data-nc-kind="business"><p class="pa-hint">Please provide details of the business - a valid ABN/ACN is required. You can pre-fill details by searching an ABN/ACN or business name below.</p>
+<div class="pa-abn"><div class="pa-abn-row"><label>{{t:search}}<input type="text" name="abn" placeholder="Search by ABN, ACN or name..." aria-label="Search by ABN, ACN or name"></label><button type="button" class="pa-btn" data-nc-search disabled>Search</button></div>
+<div class="pa-abn-links"><button type="button" class="pa-text" data-nc-say="In the live portal, you can type in the business details yourself here.">Click here to manually enter business entity details</button><span>Search powered by <a href="https://abr.business.gov.au/" target="_blank" rel="noopener">Australian Business Register</a></span></div></div></div>
+<div data-nc-kind="personal" hidden><p class="pa-hint">Please provide the name, DOB and identification for the individual - a driver's licence or passport number is required.</p>
+<div class="pa-fields pa-fields--name"><label class="pa-field"><select required><option value=""></option><option>Mr</option><option>Mrs</option><option>Ms</option><option>Miss</option><option>Mx</option><option>Dr</option></select><span>Title</span></label><label class="pa-field"><input type="text" placeholder=" " readonly data-fill="Sample"><span>First Name</span></label><label class="pa-field"><input type="text" placeholder=" " readonly data-fill="Customer"><span>Last Name</span></label></div>
+<div class="pa-fields pa-fields--id"><label class="pa-field"><input type="text" placeholder=" " readonly data-fill="01/01/2000"><span>Date of Birth</span></label><label class="pa-field"><select required data-nc-id><option value="licence">Driver's Licence</option><option value="passport">Passport</option></select><span>ID Type</span></label><label class="pa-field" data-nc-state><select required><option value=""></option><option>ACT</option><option>NSW</option><option>NT</option><option>QLD</option><option>SA</option><option>TAS</option><option>VIC</option><option>WA</option></select><span>Licence State</span></label><label class="pa-field"><input type="text" placeholder=" " readonly data-fill="SAMPLE 0000"><span data-nc-idno>Licence No</span></label></div></div>
+<p class="pa-demo" role="status" data-nc-msg></p></div>
+<div class="pa-dlg-actions"><button type="submit" class="pa-text" data-nc-next disabled>Next</button></div></form>
+</div>
+
+<div class="pa-modal pa-modal--confirm" data-nc-confirm hidden>
+<div class="pa-dialog pa-dialog--confirm" role="alertdialog" aria-labelledby="nc-confirm-title" aria-describedby="nc-confirm-text"><div class="pa-dlg-body"><p class="pa-dlg-q" id="nc-confirm-title">Are you sure you want to cancel?</p><p class="pa-hint" id="nc-confirm-text">Any unsaved changes will be lost.</p></div>
+<div class="pa-dlg-actions"><button type="button" class="pa-text pa-text--ink" data-nc-no>No</button><button type="button" class="pa-text" data-nc-yes>Yes</button></div></div></div>
+</div>
+</div>

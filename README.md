@@ -29,7 +29,8 @@ python3 src/build.py
 - `src/kit.py`: icons, mock-up imagery, header, mega menus, footer and section helpers
 - `src/pages_home.py`: homepage and the connected-clinic cards
 - `src/pages_services.py`: the 12 service pages (prices from the CIS documents)
-- `src/pages_portal.py`, `src/portal-page.html`, `src/portal-mock.html`: partner portal tour and the illustrated portal
+- `src/pages_portal.py`, `src/portal-page.html`, `src/portal-mock.html`: partner portal page and the illustrated portal
+- `src/portal-tour.html`: the interactive portal, shown on the homepage and the partner portal page
 - `src/pages_other.py`: clinic, partners, become a partner, contact, support, policies and about
 
 ## Needs confirming before launch
