@@ -1,4 +1,5 @@
 from kit import *
+from pages_portal import portal_tour
 
 
 def clinic_cards():
@@ -18,7 +19,8 @@ def clinic_cards():
          "<p class='card-meta'>SMS gateway from $10 per month inc. GST. Every commercial message must include an opt-out under the Spam Act 2003.</p>",
          [("sms-broadcasting.html", "View SMS rates")]),
         ("Keep the clinic online",
-         mock(m_router(), "navy", "Mock-up: a router online on business nbn with 4G or 5G backup on standby"),
+         ('<img class="cc-photo" src="assets/photos/clinic-online.jpg" width="1000" height="750" loading="lazy" '
+          'alt="A medical centre reception desk with a router on the counter, showing business nbn online and 4G or 5G backup on standby">'),
          "<p>Business nbn<sup>®</sup> connects practice software and telehealth, with a 4G or 5G data SIM in a cellular router ready if the fixed line drops.</p>"
          "<p class='card-meta'>SMB nbn<sup>®</sup> plans from $99 per month inc. GST with unlimited data.</p>",
          [("business-nbn.html", "View nbn® plans"), ("mobile-data.html", "View backup data SIM plans")]),
@@ -56,28 +58,28 @@ def home():
               '<p>Bring us the customer brief. Our presales team will help you design the solution and the quote.</p>'
               f'{btn("contact.html#enquiry", "Talk to presales", "light")}</article></div>')
 
-    portal_features = ["Easy nbn® ordering", "Create SIP trunks", "Order Teams calling", "Inbound services", "SMS portal",
-                       "View call records", "Plan change flexibility", "View service status", "Billing and invoice management", "Secured MFA login"]
-    pf = "".join(f'<li>{ui("check")}<span>{E(x)}</span></li>' for x in portal_features)
-
     body = f'''
 <section class="hero hero--photo"><div class="container hero-inner">
-<figure class="hero-photo"><img src="assets/hero-clinic-reception.jpg" srcset="assets/hero-clinic-reception-932.jpg 945w, assets/hero-clinic-reception.jpg 1890w" sizes="(max-width: 1440px) 100vw, 1440px" width="1890" height="720" alt="A clinic receptionist wearing a headset takes a bookings call, while an incoming call to the Breeze Clinic bookings 1300 number appears, alongside the Breeze partner portal showing nbn Pro 100, Teams Calling and SMS Gateway as active" fetchpriority="high"></figure>
+<figure class="hero-photo"><img src="assets/hero-reception-clean-2000.jpg" srcset="assets/hero-reception-clean-1000.jpg 1000w, assets/hero-reception-clean-2000.jpg 2000w, assets/hero-reception-clean-2880.jpg 2880w" sizes="(max-width: 640px) 100vw, (max-width: 1368px) 1368px, 100vw" width="2880" height="1097" alt="A smiling clinic receptionist wearing a headset takes a call at the front desk" fetchpriority="high"></figure>
 <div class="hero-copy"><p class="eyebrow">Australian channel-only telco</p>
 <h1>Keep your customer’s IT and telco <span>together.</span></h1>
 <p class="lead">When another provider supplies the phones or internet, they get a foot in the door. Breeze gives Australian IT resellers and MSPs the connectivity, voice and Microsoft Teams calling to be the one partner for the lot.</p>
 <div class="hero-actions">{btn("become-a-partner.html", "Become a partner")}{btn("#stack", "Explore the service stack", "ghost", False)}</div>
 <p class="hero-secondary">Scoping a customer now? <a href="contact.html#enquiry">Talk to presales</a></p></div>
+<!-- Hero UI: decorative glass windows, animated in styles.css ("Homepage hero: animated glass windows") -->
+<div class="hero-ui" aria-hidden="true">
+<div class="hu-float hu-float--portal"><div class="hu-glass hu-portal"><p class="hu-title">Breeze partner portal</p>
+<ul><li><span>nbn® Pro 100</span><span class="hu-pill"><span class="hu-pending">Pending</span><span class="hu-active">Active</span></span></li><li><span>Teams Calling</span><span class="hu-pill"><span class="hu-pending">Pending</span><span class="hu-active">Active</span></span></li><li><span>SMS Gateway</span><span class="hu-pill"><span class="hu-pending">Pending</span><span class="hu-active">Active</span></span></li></ul></div></div>
+<div class="hu-float hu-float--call"><div class="hu-glass hu-call"><span class="hu-app">T</span>
+<div class="hu-text"><p class="hu-state"><span class="hu-ringing">Incoming call</span><span class="hu-connected">Connected <span class="hu-timer"><span>0:00<br>0:01<br>0:02<br>0:03<br>0:04<br>0:05<br>0:06<br>0:07<br>0:08</span></span></span></p>
+<p class="hu-name">Breeze Clinic bookings</p><p class="hu-meta">1300 number · Reception</p></div>
+<span class="hu-action"><span class="hu-answer"><svg class="icon"><use href="#i-phone"/></svg></span><span class="hu-wave"><i></i><i></i><i></i><i></i></span></span></div></div>
+</div>
 
 </div></section>
 
-<section class="section portal portal--light" id="portal"><div class="container portal-inner">
-<div><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Run every customer service from one self-service portal</h2>
-<p>Order, change and support services without waiting on email. The Breeze partner portal puts the day-to-day work in your hands.</p>
-<ul class="feature-list">{pf}</ul>
-<div class="portal-actions"><a class="btn btn-light" href="partner-portal.html#tour">Take the portal tour{ui("arrow")}</a><button type="button" class="btn btn-ghost" data-play="portal-video">{ui("play")}Watch the portal demo</button><a class="text-link" href="https://portal.breezeconnect.com.au/">Partner login</a></div></div>
-<div>{portal_video()}</div>
-</div></section>
+<section class="section" id="portal"><div class="container container--tour"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Take a tour of the Breeze Partner Portal</h2></div>
+{portal_tour()}</div></section>
 
 <section class="proof" aria-label="About Breeze Connect"><div class="container"><ul class="proof-list">
 <li>{feat("f-flag")}<span><strong>100% Australian owned</strong>Head office in Adelaide, South Australia</span></li>
