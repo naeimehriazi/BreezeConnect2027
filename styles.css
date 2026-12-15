@@ -576,7 +576,7 @@ legend { font-weight: 700; color: var(--ink); margin-bottom: 8px; font-size: .92
 body { background: var(--page); color: var(--text); }
 h1, h2, .plan-name, .deal-title, .price { font-family: var(--display); font-stretch: semi-condensed; text-transform: uppercase; letter-spacing: .005em; font-weight: 700; }
 h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); line-height: 1.02; }
-h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.14; color: var(--ink); }
+h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.2; color: var(--ink); }
 .hl { white-space: normal; }
 
 /* Centred section heads */
@@ -1202,5 +1202,7 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.14; color: var(--ink)
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) { .is-accordion .tour-item > button::after, .is-accordion .tour-item > .pa { transition: none; animation: none; } }
 
 /* Highlighted heading words: a real underline, so it follows the words when the heading wraps and never cuts into the next line */
-.hl { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: .1em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.hl { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: .08em; text-underline-offset: .1em; text-decoration-skip-ink: none; }
+.section-head h2 { text-wrap: balance; }
+h2:has(.hl) { line-height: 1.3; }
 .hl::after { display: none; }
