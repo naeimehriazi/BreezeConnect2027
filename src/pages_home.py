@@ -68,7 +68,7 @@ def home():
 <div class="hero-copy"><p class="eyebrow">Australian channel-only telco</p>
 <h1>Keep your customer’s IT and telco <span>together.</span></h1>
 <p class="lead">When another provider supplies the phones or internet, they get a foot in the door. Breeze gives Australian IT resellers and MSPs the connectivity, voice and Microsoft Teams calling to be the one partner for the lot.</p>
-<div class="hero-actions">{btn("become-a-partner.html", "Become a partner")}{btn("#stack", "Explore the service stack", "ghost", False)}</div>
+<div class="hero-actions">{btn("become-a-partner.html", "Become a partner")}{btn("#portal", "Take the portal tour", "ghost", False)}</div>
 <p class="hero-secondary">Scoping a customer now? <a href="contact.html#enquiry">Talk to presales</a></p></div>
 <!-- Hero UI: decorative glass windows, animated in styles.css ("Homepage hero: animated glass windows") -->
 <div class="hero-ui" aria-hidden="true">
