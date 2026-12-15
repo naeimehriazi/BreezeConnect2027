@@ -80,17 +80,16 @@ def home():
 <span class="hu-action"><span class="hu-answer"><svg class="icon"><use href="#i-phone"/></svg></span><span class="hu-wave"><i></i><i></i><i></i><i></i></span></span></div></div>
 </div>
 
-</div></section>
-
-<section class="section" id="portal"><div class="container container--tour"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Take a tour of the Breeze Partner Portal</h2></div>
-{portal_tour()}</div></section>
-
-<section class="proof" aria-label="About Breeze Connect"><div class="container"><ul class="proof-list">
+<div class="hero-proof"><ul class="proof-list" aria-label="About Breeze Connect">
 <li>{feat("f-flag")}<span><strong>100% Australian owned</strong>Head office in Adelaide, South Australia</span></li>
 <li>{feat("f-shield")}<span><strong>Channel only</strong>No direct sales to your customers</span></li>
 <li>{feat("f-headset")}<span><strong>Local technical support</strong>Australian-based engineers</span></li>
 <li>{feat("f-link")}<span><strong>Powered by Leader</strong>Telco and hardware from one group</span></li>
-</ul></div></section>
+</ul></div>
+</div></section>
+
+<section class="section" id="portal"><div class="container container--tour"><div class="section-head"><span class="accent-bar"></span><p class="eyebrow">Partner portal</p><h2>Take a tour of the Breeze Partner Portal</h2></div>
+{portal_tour()}</div></section>
 
 {section(stack, "stack", "stack", ("The Breeze service stack", "Everything your customer’s site needs, on one partner account", "Sell a single service or the whole stack. Every service links straight to its plans and Critical Information Summary."))}
 
