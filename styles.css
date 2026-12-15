@@ -1174,3 +1174,15 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
   .hero-proof .proof-list strong { font-size: .86rem; }
   .hero-proof .f-icon { width: 38px; height: 38px; padding: 7px; }
 }
+
+/* Service stack: each card keeps its links folded away until the visitor hovers over it or tabs into it.
+   Touch screens have no hover, so they always show the links. The card keeps its height (set in app.js) and the photo gives up room as the links open. */
+@media (hover: hover) and (pointer: fine) {
+  .stack-track { align-items: flex-start; }
+  .stack-track .service-links { max-height: 0; margin-top: 0; padding-top: 0; overflow: hidden; opacity: 0; border-top-color: transparent; transform: translateY(-6px); transition: max-height .55s cubic-bezier(.22, .61, .36, 1), padding .55s cubic-bezier(.22, .61, .36, 1), opacity .35s ease, transform .45s ease, border-color .35s ease; }
+  .stack-track .stack-card:hover .service-links, .stack-track .stack-card:focus-within .service-links { max-height: var(--links-h, 240px); padding-top: 14px; opacity: 1; transform: none; border-top-color: var(--line); transition-delay: 0s, 0s, .12s, .08s, 0s; }
+  .stack-track > .stack-card { height: var(--card-h, auto); }
+  .stack-track > .stack-card > * { flex-shrink: 0; }
+  .stack-track > .stack-card > .stack-photo { flex-shrink: 1; min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .stack-track .service-links { transition: none !important; } }

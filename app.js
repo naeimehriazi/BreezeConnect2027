@@ -439,6 +439,31 @@
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // Hover accordion: every card gets one fixed height, tall enough for any card to open its links
+    // while its photo shrinks (to 72px at most). The row never changes height, so nothing below moves.
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    function reserve() {
+      track.style.removeProperty('--card-h');
+      if (!canHover.matches) return;
+      var height = 0;
+      Array.prototype.forEach.call(track.children, function (card) {
+        var links = card.querySelector('.service-links');
+        var photo = card.querySelector('.stack-photo');
+        var shut = card.offsetHeight - (links ? links.offsetHeight : 0);
+        var need = shut;
+        if (links) {
+          card.style.setProperty('--links-h', links.scrollHeight + 'px');
+          need = shut + links.scrollHeight + 14 - (photo ? Math.max(0, photo.offsetHeight - 72) : 0);
+        }
+        height = Math.max(height, shut, need);
+      });
+      track.style.setProperty('--card-h', Math.ceil(height) + 'px');
+    }
+    window.addEventListener('resize', reserve);
+    if (canHover.addEventListener) canHover.addEventListener('change', reserve);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+    reserve();
   });
 
   // ---------------------------------------------------------------- Enquiry forms
