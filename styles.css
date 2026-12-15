@@ -29,6 +29,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea, optgroup { font-family: var(--font); }
+.site-header, .site-header * { font-family: var(--font); }
 html { scroll-behavior: smooth; scroll-padding-top: 150px; }
 body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
 img, svg { max-width: 100%; }
@@ -568,7 +570,7 @@ legend { font-weight: 700; color: var(--ink); margin-bottom: 8px; font-size: .92
   --banner: #0B2133;
   --radius: 24px;
   --radius-banner: 32px;
-  --display: "Bahnschrift SemiCondensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "Roboto Condensed", "Inter Display", Inter, sans-serif;
+  --display: var(--font);
 }
 body { background: var(--page); color: var(--text); }
 h1, h2, .plan-name, .deal-title, .price { font-family: var(--display); font-stretch: semi-condensed; text-transform: uppercase; letter-spacing: .005em; font-weight: 700; }
@@ -804,7 +806,7 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
 .pt-row em.bad { background: #FDE3E1; color: #A82218; }
 .pt-foot { margin-top: 12px; font-size: .7rem; color: var(--muted); }
 .steps.steps-4 { grid-template-columns: repeat(4, 1fr); }
-.pa { --pa-bg: #F7F8F9; --pa-card: #fff; --pa-ink: #212121; --pa-soft: #5F6368; --pa-line: #E0E0E0; --pa-grey: #EEE; --pa-link: #0F6BA6; --pa-blocked: #FFCDD2; position: relative; overflow: hidden; border-radius: 18px; border: 1px solid #D3DDE5; box-shadow: var(--shadow-lg); background: var(--pa-bg); color: var(--pa-ink); font-family: Roboto, "Segoe UI", Arial, sans-serif; font-size: .9rem; line-height: 1.45; }
+.pa { --pa-bg: #F7F8F9; --pa-card: #fff; --pa-ink: #212121; --pa-soft: #5F6368; --pa-line: #E0E0E0; --pa-grey: #EEE; --pa-link: #0F6BA6; --pa-blocked: #FFCDD2; position: relative; overflow: hidden; border-radius: 18px; border: 1px solid #D3DDE5; box-shadow: var(--shadow-lg); background: var(--pa-bg); color: var(--pa-ink); font-family: var(--font); font-size: .9rem; line-height: 1.45; }
 .pa.is-dark { --pa-bg: #121212; --pa-card: #1E1E1E; --pa-ink: #F1F1F1; --pa-soft: #B5B9BD; --pa-line: #3A3A3A; --pa-grey: #2A2A2A; --pa-link: #7CC4F2; --pa-blocked: #5A2327; }
 .pa p { margin: 0; color: inherit; }
 .pa button, .pa input, .pa select { font: inherit; color: inherit; }
