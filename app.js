@@ -169,12 +169,13 @@
   // ---------------------------------------------------------------- Partner portal tour (sample data only, nothing is sent)
   document.querySelectorAll('[data-tour]').forEach(function (tour) {
     var all = function (sel) { return Array.prototype.slice.call(tour.querySelectorAll(sel)); };
-    var tabs = all('.tour-list button');
+    var tabs = all('.tour-list > .tour-item > button');
     var order = tabs.map(function (t) { return t.dataset.screen; });
     var toast = tour.querySelector('[data-tour-toast]');
     var toastTimer = null;
     var current = 0;
     var elapsed = 0;
+    var phone = window.matchMedia('(max-width: 640px)');
 
     function say(text) {
       clearTimeout(toastTimer);
@@ -196,9 +197,37 @@
       });
       elapsed = 0;
       paint();
+      place();
     }
 
-    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.screen); }); });
+    // Phones: the tour becomes an accordion (like Microsoft 365's app list). The portal moves into the open item,
+    // right under its text, and autorotation stops so the page never jumps by itself.
+    var portalHome = tour.querySelector('.pa').parentNode;
+    function place() {
+      if (!portalHome) return;
+      var pa = tour.querySelector('.pa');
+      if (phone.matches) tabs[current].closest('.tour-item').appendChild(pa);
+      else if (pa.parentNode !== portalHome) portalHome.appendChild(pa);
+    }
+    function keepInView(tab) {
+      requestAnimationFrame(function () {
+        var top = tab.getBoundingClientRect().top;
+        if (top < 90) window.scrollBy({ top: top - 90, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var item = t.closest('.tour-item');
+        if (phone.matches && item.classList.contains('is-open')) {
+          item.classList.remove('is-open'); // tap an open item to fold it away
+          t.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        show(t.dataset.screen);
+        if (phone.matches) keepInView(t);
+      });
+    });
     all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
     all('[data-tour-say]').forEach(function (b) { b.addEventListener('click', function () { say(b.dataset.tourSay); }); });
 
@@ -246,7 +275,16 @@
     }
     playing = true;
     setPlaying(false);
-    if (!reduce) setPlaying(true);
+    if (!reduce && !phone.matches) setPlaying(true);
+    function fitScreen() {
+      tour.classList.toggle('is-accordion', phone.matches);
+      playBtn.hidden = phone.matches;
+      if (phone.matches) setPlaying(false);
+      else if (!tour.querySelector('.tour-item.is-open')) show(order[current]);
+      place();
+    }
+    if (phone.addEventListener) phone.addEventListener('change', fitScreen);
+    fitScreen();
 
     var dark = tour.querySelector('[data-tour-dark]');
     dark.addEventListener('click', function () {

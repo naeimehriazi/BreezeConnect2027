@@ -989,10 +989,10 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
 .tour-item.is-open { padding-bottom: 0; }
 .tour-item::before, .tour-item.is-open::after { content: ""; position: absolute; left: 40px; right: 0; bottom: 0; height: 1px; background: #D9E1E7; }
 .tour-item.is-open::after { height: 3px; border-radius: 2px; background: var(--orange); transform: scaleX(var(--progress, 0)); transform-origin: left; }
-.tour-item button { display: block; width: calc(100% + 40px); margin-left: -40px; padding: 20px 0 20px 40px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; transition: color .2s; }
-.tour-item button .icon { position: absolute; left: 0; top: 20px; width: 25px; height: 25px; color: #8FA3B3; transition: color .2s; }
-.tour-item button:hover, .tour-item.is-open button { color: var(--ink); }
-.tour-item.is-open button .icon { color: var(--orange-dark); }
+.tour-item > button { display: block; width: calc(100% + 40px); margin-left: -40px; padding: 20px 0 20px 40px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; transition: color .2s; }
+.tour-item > button .icon { position: absolute; left: 0; top: 20px; width: 25px; height: 25px; color: #8FA3B3; transition: color .2s; }
+.tour-item > button:hover, .tour-item.is-open > button { color: var(--ink); }
+.tour-item.is-open > button .icon { color: var(--orange-dark); }
 .tour-desc { display: grid; margin-top: -10px; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .4s ease, opacity .3s ease, visibility .4s; }
 .tour-desc > div { overflow: hidden; min-height: 0; }
 .tour-desc p { margin: 0; padding: 2px 0 24px; font-size: .95rem; }
@@ -1020,8 +1020,8 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
 @media (max-width: 960px) {
   .tour { grid-template-columns: minmax(0, 1fr); }
   .tour-item.is-open .tour-desc { min-height: 6.6rem; }
-  .tour-item button { padding-block: 15px; }
-  .tour-item button .icon { top: 14px; }
+  .tour-item > button { padding-block: 15px; }
+  .tour-item > button .icon { top: 14px; }
 }
 @media (max-width: 640px) {
   .tour-item.is-open .tour-desc { min-height: 9.4rem; }
@@ -1186,3 +1186,17 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
   .stack-track > .stack-card > .stack-photo { flex-shrink: 1; min-height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { .stack-track .service-links { transition: none !important; } }
+
+/* Portal tour on phones: an accordion, with the portal opening under the text of the open item (app.js moves it) */
+@media (max-width: 640px) {
+  .tour.is-accordion { display: block; }
+  .is-accordion .tour-list { margin-bottom: 0; }
+  .is-accordion .tour-item.is-open .tour-desc { min-height: 0; }
+  .is-accordion .tour-item.is-open::after { display: none; }
+  .is-accordion .tour-item > button { padding-right: 36px; }
+  .is-accordion .tour-item > button::after { content: ""; position: absolute; right: 6px; top: 21px; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .3s ease; }
+  .is-accordion .tour-item.is-open > button::after { transform: translateY(4px) rotate(-135deg); }
+  .is-accordion .tour-item > .pa { margin: 2px 0 28px -40px; animation: tour-in .35s ease-out; }
+  .is-accordion .tour-item:not(.is-open) > .pa { display: none; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) { .is-accordion .tour-item > button::after, .is-accordion .tour-item > .pa { transition: none; animation: none; } }
