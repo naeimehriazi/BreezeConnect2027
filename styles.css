@@ -1124,3 +1124,25 @@ h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; color: var(--ink)
   .pa-adv-range { grid-template-columns: 1fr 14px 1fr; }
   .pa-adv-range .pa-field span { left: 3px; letter-spacing: -.01em; font-size: .74rem; }
 }
+
+/* Homepage service stack: photo cards in a sideways carousel (arrows in app.js) */
+.stack-carousel { position: relative; }
+.stack-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px 6px 28px; margin: -10px -6px -28px; scroll-padding-inline: 6px; overscroll-behavior-x: contain; }
+.stack-track::-webkit-scrollbar { display: none; }
+.stack-track:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--radius); }
+.stack-track > .stack-card { flex: 0 0 calc((100% - 48px) / 3.2); scroll-snap-align: start; padding: 10px 26px 26px; }
+.stack-photo { margin: 0 -16px 22px; aspect-ratio: 8 / 5; border-radius: 12px; overflow: hidden; background: var(--surface); }
+.stack-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.stack-card:hover .stack-photo img, .stack-card:focus-within .stack-photo img { transform: scale(1.04); }
+.stack-track > .stack-card-cta { padding: 32px 28px; }
+.carousel-nav { display: flex; gap: 14px; margin-top: 36px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-btn { display: inline-grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+.carousel-btn .icon { width: 24px; height: 24px; }
+.carousel-btn--prev .icon { transform: scaleX(-1); }
+.carousel-btn:hover:not([aria-disabled="true"]) { background: var(--ink); color: #fff; }
+.carousel-btn[aria-disabled="true"] { border-color: #C5D3DE; color: #9DB0C0; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .stack-track { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .stack-photo img { transition: none; } }
+@media (max-width: 1000px) { .stack-track > .stack-card { flex-basis: calc((100% - 24px) / 2.15); } }
+@media (max-width: 640px) { .stack-track { gap: 16px; } .stack-track > .stack-card { flex-basis: 84%; } .carousel-btn { width: 48px; height: 48px; } }

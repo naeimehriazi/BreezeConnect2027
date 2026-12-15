@@ -412,6 +412,35 @@
     });
   });
 
+  // ---------------------------------------------------------------- Homepage service stack carousel
+  // Arrows move one card at a time; they grey out at either end and hide when every card fits.
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('.stack-track');
+    var nav = box.querySelector('[data-carousel-nav]');
+    var prev = box.querySelector('[data-carousel-prev]');
+    var next = box.querySelector('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+    function step() {
+      var card = track.firstElementChild;
+      return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      nav.hidden = max < 4;
+      prev.setAttribute('aria-disabled', track.scrollLeft < 4 ? 'true' : 'false');
+      next.setAttribute('aria-disabled', track.scrollLeft > max - 4 ? 'true' : 'false');
+    }
+    function move(dir, btn) {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      track.scrollBy({ left: dir * step() });
+    }
+    prev.addEventListener('click', function () { move(-1, prev); });
+    next.addEventListener('click', function () { move(1, next); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
   // ---------------------------------------------------------------- Enquiry forms
   // There is no form backend yet, so a valid form opens the visitor's email app with the enquiry filled in.
   document.querySelectorAll('form.enquiry').forEach(function (form) {

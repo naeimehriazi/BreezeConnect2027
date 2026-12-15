@@ -39,24 +39,28 @@ def home():
     hero_art = (f'<div class="hero-devices">{m_portal("portal.breezeconnect.com.au")}'
                 f'<div class="hero-call">{m_teams_call("Breeze Clinic bookings", "1300 number", "Reception")}</div></div>')
     stack_cards = [
-        ("f-router", "Connectivity", "Business-grade internet from entry-level nbn<sup>®</sup> to symmetrical enterprise fibre, with mobile data for backup.",
+        ("connectivity", "Connectivity", "Business-grade internet from entry-level nbn<sup>®</sup> to symmetrical enterprise fibre, with mobile data for backup.",
          [("business-nbn.html", "Business nbn®"), ("business-nbn.html#enterprise", "Enterprise Ethernet fibre"), ("business-nbn.html#opticomm", "OptiComm fibre"), ("mobile-data.html", "4G and 5G mobile data")]),
-        ("f-handset", "Voice", "Cloud phone systems and SIP trunking on month-to-month terms, with PAYG and unlimited calling options.",
+        ("voice", "Voice", "Cloud phone systems and SIP trunking on month-to-month terms, with PAYG and unlimited calling options.",
          [("3cx-hosted.html", "BreezeCX hosted 3CX"), ("hosted-pbx.html", "Hosted PBX"), ("sip-trunks.html", "SIP trunks"), ("wholesale-voip.html", "Wholesale VoIP")]),
-        ("f-headset", "Microsoft Teams", "Add Australian business numbers to Microsoft Teams, per user or per channel, and equip meeting rooms.",
+        ("teams", "Microsoft Teams", "Add Australian business numbers to Microsoft Teams, per user or per channel, and equip meeting rooms.",
          [("teams-calling.html", "Teams Operator Connect"), ("teams-calling.html#direct-routing", "Teams Direct Routing"), ("teams-rooms.html", "Microsoft Teams Rooms")]),
-        ("f-sms", "Numbers and messaging", "National inbound numbers, hosted fixed and mobile numbers, and SMS broadcasting your customers can manage themselves.",
+        ("numbers", "Numbers and messaging", "National inbound numbers, hosted fixed and mobile numbers, and SMS broadcasting your customers can manage themselves.",
          [("inbound-numbers.html", "1300 and 1800 numbers"), ("inbound-numbers.html#hosting", "Fixed and mobile number hosting"), ("sms-broadcasting.html", "SMS broadcasting")]),
-        ("f-truck", "Hardware and deployment", "Source handsets and headsets through Leader, and let Breeze stage and configure the system before it ships.",
+        ("hardware", "Hardware and deployment", "Source handsets and headsets through Leader, and let Breeze stage and configure the system before it ships.",
          [("https://leadersystems.com.au/", "Hardware through Leader"), ("pro-services.html", "Pre-configuration and pro services"), ("3cx-phone-system.html", "3CX phone system licensing")]),
     ]
-    stack = '<div class="stack-grid">'
-    for ic, t, d, links in stack_cards:
+    stack = '<div class="stack-carousel" data-carousel><div class="stack-track" id="stack-track" role="region" aria-label="Breeze services" tabindex="0">'
+    for photo, t, d, links in stack_cards:
         li = "".join(f'<li><a href="{h}"><span>{E(x)}</span></a></li>' for h, x in links)
-        stack += f'<article class="stack-card">{feat(ic)}<h3>{t}</h3><p>{d}</p><ul class="service-links">{li}</ul></article>'
+        stack += (f'<article class="stack-card"><figure class="stack-photo"><img src="assets/photos/stack-{photo}.jpg" width="800" height="500" alt="" loading="lazy" decoding="async"></figure>'
+                  f'<h3>{t}</h3><p>{d}</p><ul class="service-links">{li}</ul></article>')
     stack += ('<article class="stack-card stack-card-cta"><h3>Not sure which services fit?</h3>'
               '<p>Bring us the customer brief. Our presales team will help you design the solution and the quote.</p>'
-              f'{btn("contact.html#enquiry", "Talk to presales", "light")}</article></div>')
+              f'{btn("contact.html#enquiry", "Talk to presales", "light")}</article></div>'
+              '<div class="carousel-nav" data-carousel-nav>'
+              f'<button type="button" class="carousel-btn carousel-btn--prev" data-carousel-prev aria-label="Previous services" aria-controls="stack-track">{ui("arrow")}</button>'
+              f'<button type="button" class="carousel-btn" data-carousel-next aria-label="Next services" aria-controls="stack-track">{ui("arrow")}</button></div></div>')
 
     body = f'''
 <section class="hero hero--photo"><div class="container hero-inner">
