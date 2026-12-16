@@ -1208,4 +1208,18 @@ h2:has(.hl) { line-height: 1.3; }
 .hl::after { display: none; }
 
 /* "How a connected clinic works" stays on one line: it shrinks only when the screen is too narrow for it (about 18.5em of text, with room for wider fallback fonts) */
-#scenario .section-head h2 { white-space: nowrap; font-size: min(clamp(1.9rem, 3.4vw, 3rem), calc((100vw - 48px) / 18.5)); }
+#scenario .section-head h2, #scenario .section-head h2 .hl { white-space: nowrap; }
+#scenario .section-head { max-width: none; }
+#scenario .section-head h2 { font-size: min(clamp(1.9rem, 3.4vw, 3rem), calc((100vw - 48px) / 18.5)); }
+
+/* Sections take turns with three very light backgrounds so each one reads as its own band: white, the palest blue and the palest warm cream.
+   The page hero is the first <section>, so content sections start at the 2nd. Dark banners keep their own colours. */
+:root { --band-1: #FFFFFF; --band-2: #F6FAFD; --band-3: #FCFAF6; }
+main > .section:is(:not(.portal), .portal--light):nth-of-type(3n+2) { background: var(--band-1); }
+main > .section:is(:not(.portal), .portal--light):nth-of-type(3n) { background: var(--band-2); }
+main > .section:is(:not(.portal), .portal--light):nth-of-type(3n+1) { background: var(--band-3); }
+.section-tabs { background: rgba(255, 255, 255, .96); }
+
+/* Deal cards: let grid columns shrink below their content (the mock-ups inside are wider), so the offers row never pushes the page sideways */
+.deal-grid > .deal-card { min-width: 0; }
+.deal-media { overflow: hidden; border-radius: 18px; }
